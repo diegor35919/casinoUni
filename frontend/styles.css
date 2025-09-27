@@ -1,0 +1,910 @@
+:root{
+    --azul-noche: #0A0F1F;
+    --azul-superficie: #141B2E;
+    --violeta-aura: #6A0DAD;
+    --verde-esmeralda: #50c878;
+    --dorado-mistico: #FFD700;
+    --texto-claro: #EDEDED;
+    --texto-secundario: #A7A7B4;
+    --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-repeat: no-repeat;
+}
+
+
+
+
+
+.form-login{
+  width: 450px;
+  background: var(--azul-superficie);
+  padding: 30px;
+  margin: auto;
+  margin-top: 200px;
+  margin-bottom: auto;
+  border-radius: 15px;
+  font-family: var(--fuente);
+  color: var(--texto-claro);
+  border: 3px solid var(--dorado-mistico);
+}
+.form-login h2{
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.form-login p{
+  height: 40px;
+  text-align: center;
+  font-size: 18px;
+}
+.form-login a{
+  color: var(--texto-claro);
+  text-decoration: none;
+}
+.form-login a:hover{
+  color: var(--verde-esmeralda);
+  text-decoration: underline;
+}
+.form-login .botones{
+  width: 100%;
+  background: var(--violeta-aura);
+  border: none;
+  padding: 12px;
+  color: var(--texto-claro);
+  margin: 16px 0;
+  font-size: 16px;
+  font-family: var(--fuente);
+}
+.form-registro{
+  width: 450px;
+  background: var(--azul-superficie);
+  padding: 30px;
+  margin: auto;
+  margin-top: 110px;
+  margin-bottom: 110px;
+  border-radius: 15px;
+  font-family: var(--fuente);
+  color: var(--texto-claro);
+  border: 3px solid var(--dorado-mistico);
+}
+.form-registro h2{
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.controles{
+  width: 100%;
+  background: var(--azul-superficie);
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  border: 1px solid var(--texto-secundario);
+  font-family: var(--fuente);
+  color: var(--texto-claro);
+  font-size: 18px;
+}
+.form-registro p{
+  height: 40px;
+  text-align: center;
+  font-size: 18px;
+}
+.form-registro a{
+  color: var(--texto-claro);
+  text-decoration: none;
+}
+.form-registro a:hover{
+  color: var(--verde-esmeralda);
+  text-decoration: underline;
+}
+.form-registro .botones{
+  width: 100%;
+  background: var(--violeta-aura);
+  border: none;
+  padding: 12px;
+  color: var(--texto-claro);
+  margin: 16px 0;
+  font-size: 16px;
+  font-family: var(--fuente);
+}
+.bienvenida{
+  width: 450px;
+  background: var(--azul-superficie);
+  padding: 30px;
+  margin: auto;
+  margin-top: 200px;
+  border-radius: 15px;
+  font-family: var(--fuente);
+  color: var(--texto-claro);
+  border: 3px solid var(--dorado-mistico);
+}
+.bienvenida h1{
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: var(--dorado-mistico);
+}
+.bienvenida h3{
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: var(--texto-claro);
+}
+.bienvenida img{
+  display: block;
+  margin: 20px auto 20px auto;
+  max-width: 100%;
+}
+.bienvenida .jugar{
+  display: block;
+  margin: 0 auto;
+  font-size: 18px;
+  text-align: center;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-family: var(--fuente);
+    background-image: url(imagenes/LogoAuraBet.png);
+    backdrop-filter: blur(10px);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--texto-claro);
+    min-height: 100vh;
+}
+button{
+  background-color: var(--violeta-aura);
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 5px;
+  color: var(--texto-claro);
+  font-weight: bold;
+  cursor: pointer;
+}
+a{
+    text-decoration: none;
+    color: var(--texto-claro);
+}
+
+footer{
+  background-color: var(--azul-superficie);
+  color: var(--texto-claro);
+  text-align: center;
+  padding: 10px 0;
+  width: 100%;
+  box-shadow: 0 0px 200px var(--violeta-aura);
+  font-size: 14px;
+  font-family: var(--fuente);
+  margin-top: 100px;
+}
+.navbar {
+  background-color: var(--azul-superficie); /* Color de fondo del menú */
+  overflow: hidden; /* Para que no se desborde si los elementos son muy anchos */
+  display: flex; /* Para alinear los elementos horizontalmente */
+  justify-content: space-between; /* Para poner el logo a la izquierda y los enlaces a la derecha */
+  align-items: center; /* Para centrar verticalmente los elementos */
+  padding: 10px 0 ; /* Espacio arriba y abajo */
+  width: 100%; /* Asegura que el menú ocupe todo el ancho de la pantalla */
+  box-sizing: border-box; /* Incluye el padding en el ancho total */
+  position: fixed; /* Fija el menú en la parte superior */
+  box-shadow: 0 0px 200px var(--violeta-aura); /* Sombra para dar profundidad */
+  top: 0; /* Fija el menú en la parte superior */
+}
+.navbar a{
+    border-radius: 10px;
+}
+.logo-left {
+  color: var(--texto-claro); /* Color del texto o logo */
+  margin-right: auto; 
+  margin-left: 20px;
+  font-size: 1.5em; /* Tamaño de la fuente */
+    font-weight: bold; /* Negrita */
+    display: flex;
+    align-items: center;
+}
+.icono-user {
+    margin-left: auto; /* Empuja el icono a la derecha */
+    margin-right: 20px ;
+}
+.icono-user img {
+    width: 40px;
+    height: 40px;
+    background: var(--violeta-aura);
+    border-radius: 50%;
+}
+.icono-user a {
+    display: flex;
+    align-items: center;
+}
+.boton-right-cs{
+  margin-left: auto;
+}
+.boton-right-cs button{
+  margin-right: 20px;
+  border: none;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+.boton-right button {
+    padding: 10px 20px; /* Espacio dentro del botón */
+    background-color: var(--violeta-aura); /* Color de fondo del botón */
+    border: none; /* Quita el borde del botón */
+    border-radius: 10px;
+    cursor: pointer; /* Cambia el cursor al pasar por encima */
+    font-size: 1em;
+    margin-right: 20px; /* Espacio a la derecha */
+    margin-left: auto; 
+}
+.nav-links {
+  list-style-type: none; /* Quita los puntos de la lista */
+  margin: 0;
+  padding: 0;
+  display: flex; /* Alinear los elementos de la lista horizontalmente */ 
+}
+.nav-links li a{
+  margin-right: 40px; /* Espacio entre los elementos del menú */
+    margin-left: 40px;
+    font-size: 1.2em; /* Tamaño de la fuente */
+}
+.nav-links li:first-child a {
+  margin-left: auto; 
+}
+.nav-links li:last-child a {
+  margin-right: auto; 
+}
+.nav-links a {
+  color: white; /* Color del enlace */
+  text-decoration: none; /* Quita el subrayado de los enlaces */
+  padding: 10px; /* Espacio dentro del enlace */
+}
+
+.nav-links a:hover {
+  background-color: var(--verde-esmeralda); /* Cambia el color al pasar el ratón por encima */
+}
+
+/* PERFIL */
+.perfil {
+  max-width: 800px;
+  margin: 140px auto 50px auto;
+  background: var(--azul-superficie);
+  border: 2px solid var(--dorado-mistico);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 0 20px var(--dorado-mistico);
+}
+.perfil h2{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+} 
+.perfil-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px; 
+  margin-bottom: 20px;
+}
+.perfil-info p{
+  display: flex;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--dorado-mistico);
+}
+.perfil-saldo .saldo {
+  color: var(--dorado-mistico);
+  font-size: 1.5em;
+  font-weight: bold;
+}
+.perfil-transacciones {
+  margin-top: 20px;
+}
+.perfil-transacciones table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.perfil-transacciones th,
+.perfil-transacciones td {
+  border: 1px solid var(--violeta-aura);
+  padding: 10px;
+}
+.perfil-transacciones th {
+  background-color: var(--azul-superficie);
+  color: var(--dorado-mistico);
+}
+.perfil-transacciones tr:nth-child(even) {
+  background-color: rgba(255,255,255,0.05);
+}
+.perfil-boton {
+  margin-top: 30px;
+}
+.boton-principal{
+   padding: 10px 20px; /* Espacio dentro del botón */
+    background-color: var(--violeta-aura); /* Color de fondo del botón */
+    border: none; /* Quita el borde del botón */
+    border-radius: 10px;
+    cursor: pointer; /* Cambia el cursor al pasar por encima */
+    font-size: 1em;
+    margin-right: 20px; /* Espacio a la derecha */
+}
+
+.footer1 {
+  width: 100%;
+  background: var(--azul-superficie);
+  text-align: center;
+  padding: 20px 0;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
+  color: var(--texto-claro);
+}
+
+.footer1 h3 {
+  margin: 0 0 10px 0;
+}
+
+.footer1 ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer1 ul li {
+  margin: 5px 0;
+}
+
+
+/*----------------DESARROLLOADORES----------------*/
+div.container-main-footer{
+  margin-top: 150px;
+  display: flex;
+  flex-direction:column;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-des {
+  width: 90%;
+  max-width: 900px;
+  background: rgba(20,27,46,0.95);
+  border-radius: 12px;
+  margin: 40px 0;
+  padding: 30px;
+  box-shadow: 0 0 30px rgba(133,2,255,0.5);
+}
+
+.container-logo-des {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.logo-main-des {
+  width: 300px;
+  height: auto;
+}
+
+.section-des {
+  text-align: justify;
+}
+
+.p-desarrollo {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: var(--gris-claro);
+}
+
+.subtitle-des {
+  color: var(--dorado-mistico);
+  margin: 25px 0 15px;
+  text-align: center;
+}
+
+.list-des {
+  list-style: square;
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+.list-des li {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+
+
+
+/*------------------------REGLAS-----------------------*/
+
+div.container-rules-footer{
+  width:100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 100px;
+}
+
+.main-rules {
+  width: 90%;
+  max-width: 900px;
+  background: rgba(20,27,46,0.95);
+  border-radius: 12px;
+  margin: 40px 0;
+  padding: 30px;
+  box-shadow: 0 0 30px rgba(133,2,255,0.5);
+}
+
+.ruleta-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.ruleta-eu {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.titulo-rules {
+  text-align: center;
+  color: var(--dorado-mistico);
+  margin-bottom: 20px;
+}
+
+.section-rules {
+  text-align: justify;
+}
+
+.p-rules {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: var(--gris-claro);
+}
+
+.subtitle-rules {
+  color: var(--dorado);
+  margin: 25px 0 15px;
+  text-align: center;
+}
+
+ul, ol {
+  margin-left: 20px;
+}
+
+ul {
+  list-style: square;
+}
+
+ol {
+  list-style: decimal;
+}
+
+.sub-reglas2  {
+  list-style: circle;
+  margin-left: 20px;
+}
+
+.sub-reglas3{
+  list-style: circle;
+  margin-left: 20px;
+}
+.sub-reglas2 li,.sub-reglas3 li{
+margin-bottom: 3px;  
+}
+.table-container {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.tabla-rules {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.tabla-rules th, .tabla-rules td {
+  border: 1px solid var(--violeta-aura);
+  padding: 10px;
+}
+
+.tabla-rules th {
+  background-color: var(--violeta-aura);
+  color: var(--texto-claro);
+}
+
+.tabla-rules tbody tr:nth-child(even) {
+  background-color: rgba(255,255,255,0.05);
+}
+
+
+
+
+
+
+
+/*-------------------------RULETA-----------------------------*/
+
+main.main-ruleta {
+  margin-top: 150px;
+  display: flex;
+  justify-content: center;
+}
+
+.container-ruleta {
+  background: rgba(20, 27, 46, 0.95);
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 25px rgba(133, 2, 255, 0.5);
+  font-family: var(--fuente);
+  color: #fff;
+}
+
+
+.ruleta-img {
+  width: 300px;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+
+.estado-ruleta, .saldo-ruleta {
+  background-color: rgba(106, 13, 173, 0.7);
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+
+.ultimos-ganadores {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.ultimos-ganadores ul {
+  display: flex;
+  justify-content: space-around;
+  padding: 0;
+  list-style: none;
+  margin-top: 10px;
+}
+
+.ultimos-ganadores li {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #fff;
+}
+
+.numero-rojo { background-color: #e74c3c; }
+.numero-negro { background-color: #2c3e50; }
+.numero-verde { background-color: #27ae60; }
+
+
+.ultimas-apuestas {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.ultimas-apuestas table {
+  width: 100%;
+  border-collapse: collapse;
+  
+}
+
+.ultimas-apuestas th, .ultimas-apuestas td {
+  border: 1px solid #6A0DAD;
+  padding: 8px;
+  text-align: center;
+}
+
+.ultimas-apuestas th {
+  background-color: #6A0DAD;
+  color: #fff;
+}
+
+.ultimas-apuestas tbody tr:nth-child(odd) {
+  background-color: rgba(255,255,255,0.05);
+}
+
+
+.botones-ruleta {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex: 1 1 90%;
+}
+
+.button-ruleta {
+  padding: 10px 30px;
+  border-radius: 8px;
+  background-color: rgb(61, 8, 206);
+  font-weight: bold;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.button-ruleta:hover {
+  background-color: rgb(32, 201, 46);
+}
+
+.link-perfil {
+  padding: 10px 20px;
+  border-radius: 8px;
+  background-color: #FFD700;
+  color: #1E1E2E;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.link-perfil:hover {
+  background-color: #b49a05;
+}
+
+
+
+/*----------------------------------TRANSACCION----------------------*/
+body.body-transaccion{
+  gap: 150px;
+}
+
+main.main-transaccion{
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.transaccion-container {
+  background: rgba(20, 27, 46, 0.95);
+  padding: 40px;
+  border-radius: 12px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(133, 2, 255, 0.5);
+}
+
+
+.transaccion-titulo {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #FFD700;
+}
+
+
+.transaccion-opciones {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+
+.transaccion-link {
+  flex: 1 1 45%; 
+  text-decoration: none;
+  padding: 15px 0;
+  border-radius: 10px;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+
+.depositar-link {
+  background-color: #50C878;
+}
+
+.depositar-link:hover {
+  background-color: #3DA766;
+  box-shadow: 0 0 20px rgba(77, 167, 102, 0.7);
+}
+
+
+.retirar-link {
+  background-color: #FFD700;
+  color: #1E1E2E;
+}
+
+.retirar-link:hover {
+  background-color: #E6C200;
+  box-shadow: 0 0 20px rgba(230, 194, 0, 0.7);
+}
+
+
+
+/*--------------------DEPOSITO---------------------*/
+main.main-depositar{
+  margin-top: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.deposito-container {
+  background: rgba(20, 27, 46, 0.9);
+  padding: 30px;
+  border-radius: 12px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 0 30px  rgba(133, 2, 255, 0.5);
+}
+
+
+.deposito-titulo {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #FFD700; /* Dorado casino */
+}
+
+
+.deposito-saldo {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.saldo-valor {
+  font-weight: bold;
+  color: #50C878; 
+}
+
+
+.deposito-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.deposito-label {
+  text-align: left;
+  font-size: 14px;
+  color: #B8B8B8;
+}
+
+.deposito-input {
+  padding: 12px;
+  border: 1px solid #6A0DAD;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  background: #1E1E2E;
+  color: #FFFFFF;
+}
+
+.deposito-input:focus {
+  border-color: #FFD700;
+}
+ 
+
+.deposito-boton {
+  padding: 12px;
+  background-color: #50C878;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.deposito-boton:hover {
+  background-color: #3DA766;
+}
+
+/*------------------RETIRAR--------------------*/
+
+main.main-retirar{
+  margin-top: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.retirar-container {
+  background: rgba(20, 27, 46, 0.9);
+  padding: 30px;
+  border-radius: 12px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(133, 2, 255, 0.5);
+}
+
+
+.retirar-titulo {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+
+.retirar-saldo {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.saldo-valor {
+  font-weight: bold;
+  color: #50C878;
+}
+
+
+.retirar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.retirar-label {
+  text-align: left;
+  font-size: 14px;
+  color: #B8B8B8;
+}
+
+.retirar-input {
+  padding: 12px;
+  border: 1px solid #6A0DAD;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  background: #1E1E2E;
+  color: #FFFFFF;
+}
+
+.retirar-input:focus {
+  border-color: #FFD700;
+}
+
+
+.retirar-boton {
+  padding: 12px;
+  background-color: #FFD700;
+  color: #1E1E2E;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.retirar-boton:hover {
+  background-color: #E6C200;
+}
+
