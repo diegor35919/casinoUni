@@ -6,7 +6,7 @@
     --dorado-mistico: #FFD700;
     --texto-claro: #EDEDED;
     --texto-secundario: #A7A7B4;
-    --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --fuente: 'Segoe UI', tahoma, geneva, verdana, sans-serif;
 }
 *{
     margin: 0;
@@ -907,4 +907,5 @@ main.main-retirar{
 .retirar-boton:hover {
   background-color: #E6C200;
 }
+
 
