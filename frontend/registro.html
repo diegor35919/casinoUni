@@ -25,21 +25,37 @@
   </nav>
 </header>
 <main>
-    <section class="form-registro">
+    <div class="form-registro">
         <h2>Registrar</h2>
-        <input class="controles" type="text" name="nombres" id="nombres" placeholder="Ingrese su nombre completo">
-        <input class="controles" type="email" name="email" id="email" placeholder="Ingrese su correo">
-        <input class="controles" type="text" name="usuario" id="usuario" placeholder="Ingrese su nombre de usuario">
-        <input class="controles" type="password" name="password" id="password" placeholder="Ingrese su contraseña">
-        <input class="controles" type="password" name="confirme-password" id="confirme-password" placeholder="confirme su contraseña">
-        <input type="date" id="cumpleaños" name="cumpleaños" class="controles">
-        <p>Estoy de acuerdo con <a href="#">Terminos y Condiciones</a></p>
-        <input class="botones" type="submit" value="Registrar">
-        <p><a href="#">¿Ya tienes cuenta?</a></p>
-    </section>
+        <form method="post">
+            <div>
+                <input class="controles" type="text" name="nombres" id="nombres" placeholder="Ingrese su nombre completo" required>
+            </div>
+            <div>
+                <input class="controles" type="email" name="email" id="email" placeholder="Ingrese su correo" required>
+            </div>
+            <div>
+                <input class="controles" type="text" name="usuario" id="usuario" placeholder="Ingrese su nombre de usuario">
+            </div>
+            <div>
+                <input class="controles" type="password" name="password" id="password" placeholder="Ingrese su contraseña">
+            </div>
+            <div>
+                <input class="controles" type="password" name="confirme-password" id="confirme-password" placeholder="confirme su contraseña">
+            </div>
+            <div>
+                <input type="date" id="cumpleaños" name="cumpleaños" class="controles" required>
+            </div>
+
+            <p>Estoy de acuerdo con <a href="#">Terminos y Condiciones</a></p>
+         <input class="botones" type="submit" value="Registrar">
+        <p><a href="login.html">¿Ya tienes cuenta?</a></p>
+        </form>
+    </div>
 </main>
 <footer>
     <p>&copy; 2024 AuraBet. Todos los derechos reservados.</p>
 </footer>
 </body>
+
 </html>
