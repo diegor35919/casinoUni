@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Depósito - Casino</title>
+  <title>AuraBet - Depósito </title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="body-depositar">
     
     <header>
-  <nav class="navbar">
+      <nav class="navbar">
     <div class="logo-left">
       <a href="index.html">AuraBet</a>
     </div>
@@ -25,31 +25,55 @@
         <div class="icono-user">
             <a href="perfil.html"><img src="imagenes/user.png" alt="registro"></a>
         </div>
-    <div class="boton-right"><button><a href="registro.html">Registrarse</a></button>
+        <div class="navbar-saldo">
+      Saldo: $<span id="navbar-saldo-valor">0</span>
     </div>
-     <div class="boton-right"><button><a href="login.html">Iniciar Sesion</a></button>
+    <div class="boton-right"><a href="registro.html" class="boton-enlace">Registrarse</a>
     </div>
+     <div class="boton-right">
+        <a href="login.html" class="boton-enlace">Iniciar Sesion</a></div>
   </nav>
 </header>
 
 <main class="main-depositar">
   <div class="deposito-container">
     <h2 class="deposito-titulo">Formulario de Depósito</h2>
-
-    
     <div class="deposito-saldo">
-      <p>Saldo actual: <span class="saldo-valor">$100.000</span></p>
+      <p>Saldo actual: <span id="saldo-display" class="saldo-valor">0</span></p>
     </div>
 
-    
-    <form class="deposito-form">
-      <label for="monto" class="deposito-label">Monto a depositar:</label>
-      <input type="number" id="monto" class="deposito-input" placeholder="Ingrese monto" required>
+    <form id="form-deposito" class="deposito-form">
 
-      <button type="submit" class="deposito-boton">Depositar</button>
-    </form>
+          <label for="dep-nombre" class="deposito-label">Nombre del Titular:</label>
+          <input type="text" id="dep-nombre" class="deposito-input" required>
+
+          <label for="dep-tarjeta" class="deposito-label">Número de Tarjeta:</label>
+          <input type="text" id="dep-tarjeta" class="deposito-input" placeholder="XXXX XXXX XXXX XXXX" required maxlength="19">
+
+          <label for="dep-exp" class="deposito-label">Fecha de Expiración:</label>
+          <input type="text" id="dep-exp" class="deposito-input" placeholder="MM/AA" required maxlength="4">
+
+          <label for="dep-cvv" class="deposito-label">CVV:</label>
+          <input type="text" id="dep-cvv" class="deposito-input" placeholder="123" required maxlength="3">
+
+          <label for="dep-monto" class="deposito-label">Monto a depositar:</label>
+          <input type="number" id="dep-monto" class="deposito-input" placeholder="Ingrese monto" required min="1" and maxlength="3">
+
+          <button type="submit" class="deposito-boton">Depositar</button>
+        </form>
   </div>
 
+  
 </main>
+
+<footer class="footer1">
+        <h1>Contacto</h1>
+        <ul>
+            <li>Gmail: CasinoAuraBet@gmail.com</li>
+            <li>Telefono: +5697845890</li>
+        </ul>
+    </footer>
+    <script src="js/transacciones.js"></script>
+    <script src="js/global.js"></script>
 </body>
 </html>

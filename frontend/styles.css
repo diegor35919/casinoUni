@@ -6,18 +6,19 @@
     --dorado-mistico: #FFD700;
     --texto-claro: #EDEDED;
     --texto-secundario: #A7A7B4;
-    --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --fuente: 'Segoe UI', tahoma, geneva, verdana, sans-serif;
 }
+
+main {
+  flex-grow: 1;
+}
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     background-repeat: no-repeat;
 }
-
-
-
-
 
 .form-login{
   width: 450px;
@@ -31,24 +32,29 @@
   color: var(--texto-claro);
   border: 3px solid var(--dorado-mistico);
 }
+
 .form-login h2{
   font-size: 24px;
   margin-bottom: 20px;
   text-align: center;
 }
+
 .form-login p{
   height: 40px;
   text-align: center;
   font-size: 18px;
 }
+
 .form-login a{
   color: var(--texto-claro);
   text-decoration: none;
 }
+
 .form-login a:hover{
   color: var(--verde-esmeralda);
   text-decoration: underline;
 }
+
 .form-login .botones{
   width: 100%;
   background: var(--violeta-aura);
@@ -59,6 +65,7 @@
   font-size: 16px;
   font-family: var(--fuente);
 }
+
 .form-registro{
   width: 450px;
   background: var(--azul-superficie);
@@ -71,11 +78,13 @@
   color: var(--texto-claro);
   border: 3px solid var(--dorado-mistico);
 }
+
 .form-registro h2{
   font-size: 24px;
   margin-bottom: 20px;
   text-align: center;
 }
+
 .controles{
   width: 100%;
   background: var(--azul-superficie);
@@ -87,19 +96,23 @@
   color: var(--texto-claro);
   font-size: 18px;
 }
+
 .form-registro p{
   height: 40px;
   text-align: center;
   font-size: 18px;
 }
+
 .form-registro a{
   color: var(--texto-claro);
   text-decoration: none;
 }
+
 .form-registro a:hover{
   color: var(--verde-esmeralda);
   text-decoration: underline;
 }
+
 .form-registro .botones{
   width: 100%;
   background: var(--violeta-aura);
@@ -110,6 +123,7 @@
   font-size: 16px;
   font-family: var(--fuente);
 }
+
 .bienvenida{
   width: 450px;
   background: var(--azul-superficie);
@@ -121,35 +135,46 @@
   color: var(--texto-claro);
   border: 3px solid var(--dorado-mistico);
 }
+
 .bienvenida h1{
   font-size: 32px;
   margin-bottom: 20px;
   text-align: center;
   color: var(--dorado-mistico);
 }
+
 .bienvenida h3{
   font-size: 20px;
   margin-bottom: 20px;
   text-align: center;
   color: var(--texto-claro);
 }
+
 .bienvenida img{
   display: block;
-  margin: 20px auto 20px auto;
+  margin: 20px auto;
   max-width: 100%;
 }
-.bienvenida .jugar{
+
+.jugar{
   display: block;
-  margin: 0 auto;
+  margin: 0 80px;
   font-size: 18px;
   text-align: center;
+  font-weight: bold;
+  background-color: var(--violeta-aura);
+  padding: 10px 20px;
+  border-radius: 5px;
+}
+.jugar:hover{
+  opacity: 80%;
 }
 body{
     display: flex;
     flex-direction: column;
     margin: 0;
     font-family: var(--fuente);
-    background-image: url(imagenes/LogoAuraBet.png);
+    background-image: url("imagenes/LogoAuraBet.png");
     backdrop-filter: blur(10px);
     background-size: cover;
     background-position: center;
@@ -157,6 +182,7 @@ body{
     color: var(--texto-claro);
     min-height: 100vh;
 }
+
 button{
   background-color: var(--violeta-aura);
   border: none;
@@ -166,6 +192,7 @@ button{
   font-weight: bold;
   cursor: pointer;
 }
+
 a{
     text-decoration: none;
     color: var(--texto-claro);
@@ -177,11 +204,12 @@ footer{
   text-align: center;
   padding: 10px 0;
   width: 100%;
-  box-shadow: 0 0px 200px var(--violeta-aura);
+  box-shadow: 0 0 200px var(--violeta-aura);
   font-size: 14px;
   font-family: var(--fuente);
   margin-top: 100px;
 }
+
 .navbar {
   background-color: var(--azul-superficie); /* Color de fondo del menú */
   overflow: hidden; /* Para que no se desborde si los elementos son muy anchos */
@@ -192,12 +220,14 @@ footer{
   width: 100%; /* Asegura que el menú ocupe todo el ancho de la pantalla */
   box-sizing: border-box; /* Incluye el padding en el ancho total */
   position: fixed; /* Fija el menú en la parte superior */
-  box-shadow: 0 0px 200px var(--violeta-aura); /* Sombra para dar profundidad */
+  box-shadow: 0 0 200px var(--violeta-aura); /* Sombra para dar profundidad */
   top: 0; /* Fija el menú en la parte superior */
 }
+
 .navbar a{
     border-radius: 10px;
 }
+
 .logo-left {
   color: var(--texto-claro); /* Color del texto o logo */
   margin-right: auto; 
@@ -207,23 +237,28 @@ footer{
     display: flex;
     align-items: center;
 }
+
 .icono-user {
     margin-left: auto; /* Empuja el icono a la derecha */
     margin-right: 20px ;
 }
+
 .icono-user img {
     width: 40px;
     height: 40px;
     background: var(--violeta-aura);
     border-radius: 50%;
 }
+
 .icono-user a {
     display: flex;
     align-items: center;
 }
+
 .boton-right-cs{
   margin-left: auto;
 }
+
 .boton-right-cs button{
   margin-right: 20px;
   border: none;
@@ -232,33 +267,51 @@ footer{
   border-radius: 10px;
   font-size: 1rem;
 }
-.boton-right button {
-    padding: 10px 20px; /* Espacio dentro del botón */
-    background-color: var(--violeta-aura); /* Color de fondo del botón */
-    border: none; /* Quita el borde del botón */
-    border-radius: 10px;
-    cursor: pointer; /* Cambia el cursor al pasar por encima */
-    font-size: 1em;
-    margin-right: 20px; /* Espacio a la derecha */
-    margin-left: auto; 
+
+.boton-enlace {
+  display: inline-block;
+  padding: 10px 15px; /* Ajusta el relleno a tu gusto */
+  background-color: var(--azul-superficie); /* Usa los colores de tu sitio */
+  color: var(--texto-claro);
+  text-decoration: none; /* Quita el subrayado del enlace */
+  border-radius: 5px; /* Bordes redondeados */
+  font-weight: bold;
+  cursor: pointer; /* Para que aparezca la manito */
+  background-color: var(--violeta-aura);
+  margin-right: 20px;
 }
+
+.boton-enlace:hover {
+  opacity: 80%; /* O cambia el color de fondo */
+}
+
+.navbar-saldo {
+  color: var(--texto-claro);
+  font-size: 1.2em;
+  margin-right: 20px;
+}
+
 .nav-links {
   list-style-type: none; /* Quita los puntos de la lista */
   margin: 0;
   padding: 0;
   display: flex; /* Alinear los elementos de la lista horizontalmente */ 
 }
+
 .nav-links li a{
   margin-right: 40px; /* Espacio entre los elementos del menú */
     margin-left: 40px;
     font-size: 1.2em; /* Tamaño de la fuente */
 }
+
 .nav-links li:first-child a {
   margin-left: auto; 
 }
+
 .nav-links li:last-child a {
   margin-right: auto; 
 }
+
 .nav-links a {
   color: white; /* Color del enlace */
   text-decoration: none; /* Quita el subrayado de los enlaces */
@@ -272,7 +325,7 @@ footer{
 /* PERFIL */
 .perfil {
   max-width: 800px;
-  margin: 140px auto 50px auto;
+  margin: 140px auto 50px;
   background: var(--azul-superficie);
   border: 2px solid var(--dorado-mistico);
   border-radius: 15px;
@@ -280,11 +333,13 @@ footer{
   text-align: center;
   box-shadow: 0 0 20px var(--dorado-mistico);
 }
+
 .perfil h2{
   display: flex;
   justify-content: center;
   margin-bottom: 20px;
 } 
+
 .perfil-info {
   display: flex;
   align-items: center;
@@ -292,45 +347,55 @@ footer{
   gap: 20px; 
   margin-bottom: 20px;
 }
+
 .perfil-info p{
   display: flex;
   margin-top: 5px;
   margin-bottom: 5px;
 }
+
 .avatar {
   width: 100px;
   height: 100px;
   border-radius: 50%;
   border: 3px solid var(--dorado-mistico);
 }
+
 .perfil-saldo .saldo {
   color: var(--dorado-mistico);
   font-size: 1.5em;
   font-weight: bold;
 }
+
 .perfil-transacciones {
   margin-top: 20px;
 }
+
 .perfil-transacciones table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
 }
+
 .perfil-transacciones th,
 .perfil-transacciones td {
   border: 1px solid var(--violeta-aura);
   padding: 10px;
 }
+
 .perfil-transacciones th {
   background-color: var(--azul-superficie);
   color: var(--dorado-mistico);
 }
+
 .perfil-transacciones tr:nth-child(even) {
-  background-color: rgba(255,255,255,0.05);
+  background-color: rgb(255 255 255 / 5%);
 }
+
 .perfil-boton {
   margin-top: 30px;
 }
+
 .boton-principal{
    padding: 10px 20px; /* Espacio dentro del botón */
     background-color: var(--violeta-aura); /* Color de fondo del botón */
@@ -344,28 +409,44 @@ footer{
 .footer1 {
   width: 100%;
   background: var(--azul-superficie);
-  text-align: center;
-  padding: 20px 0;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
+  padding: 20px 40px;
+  box-shadow: 0 -2px 10px rgb(0 0 0 / 50%);
   color: var(--texto-claro);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .footer1 h3 {
-  margin: 0 0 10px 0;
+  margin: 0;
 }
 
 .footer1 ul {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  gap: 25px;
 }
 
-.footer1 ul li {
-  margin: 5px 0;
+.perfil-transacciones .ganancia {
+    color: #28a745; /* Verde */
+    font-weight: bold;
+}
+
+.perfil-transacciones .perdida {
+    color: #dc3545; /* Rojo */
+    font-weight: bold;
+}
+
+.perfil-transacciones .neutral {
+    color: #cccccc; /* Gris claro */
 }
 
 
-/*----------------DESARROLLOADORES----------------*/
+
+/* ----------------DESARROLLOADORES---------------- */
+
 div.container-main-footer{
   margin-top: 150px;
   display: flex;
@@ -377,11 +458,11 @@ div.container-main-footer{
 .main-des {
   width: 90%;
   max-width: 900px;
-  background: rgba(20,27,46,0.95);
+  background: rgb(20 27 46 / 95%);
   border-radius: 12px;
   margin: 40px 0;
   padding: 30px;
-  box-shadow: 0 0 30px rgba(133,2,255,0.5);
+  box-shadow: 0 0 30px rgb(133 2 255 / 50%);
 }
 
 .container-logo-des {
@@ -426,7 +507,7 @@ div.container-main-footer{
 
 
 
-/*------------------------REGLAS-----------------------*/
+/* ------------------------REGLAS----------------------- */
 
 div.container-rules-footer{
   width:100%;
@@ -441,11 +522,11 @@ div.container-rules-footer{
 .main-rules {
   width: 90%;
   max-width: 900px;
-  background: rgba(20,27,46,0.95);
+  background: rgb(20 27 46 / 95%);
   border-radius: 12px;
   margin: 40px 0;
   padding: 30px;
-  box-shadow: 0 0 30px rgba(133,2,255,0.5);
+  box-shadow: 0 0 30px rgb(133 2 255 / 50%);
 }
 
 .ruleta-logo {
@@ -506,9 +587,11 @@ ol {
   list-style: circle;
   margin-left: 20px;
 }
+
 .sub-reglas2 li,.sub-reglas3 li{
 margin-bottom: 3px;  
 }
+
 .table-container {
   overflow-x: auto;
   margin: 20px 0;
@@ -531,150 +614,382 @@ margin-bottom: 3px;
 }
 
 .tabla-rules tbody tr:nth-child(even) {
-  background-color: rgba(255,255,255,0.05);
+  background-color: rgb(255 255 255 / 5%);
 }
 
 
-
-
-
-
-
-/*-------------------------RULETA-----------------------------*/
+/* -------------------------RULETA----------------------------- */
 
 main.main-ruleta {
   margin-top: 150px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 50px;
+  align-items: center;
 }
-
+.h3-ruleta{
+  text-align: center;
+}
 .container-ruleta {
-  background: rgba(20, 27, 46, 0.95);
   padding: 30px;
-  border-radius: 12px;
-  width: 90%;
+  width: 100%;
   max-width: 800px;
   display: flex;
   flex-direction: column;
+  gap:10px;
   align-items: center;
-  box-shadow: 0 0 25px rgba(133, 2, 255, 0.5);
   font-family: var(--fuente);
-  color: #fff;
 }
 
-
-.ruleta-img {
-  width: 300px;
-  max-width: 100%;
-  margin-bottom: 20px;
-}
-
-
-.estado-ruleta, .saldo-ruleta {
-  background-color: rgba(106, 13, 173, 0.7);
-  padding: 10px 20px;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  font-weight: bold;
-}
-
-
-.ultimos-ganadores {
-  width: 100%;
-  margin-bottom: 20px;
-}
-
-.ultimos-ganadores ul {
+.juego-ruleta{
   display: flex;
-  justify-content: space-around;
-  padding: 0;
-  list-style: none;
-  margin-top: 10px;
-}
-
-.ultimos-ganadores li {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  font-weight: bold;
-  font-size: 16px;
-  color: #fff;
 }
 
-.numero-rojo { background-color: #e74c3c; }
-.numero-negro { background-color: #2c3e50; }
-.numero-verde { background-color: #27ae60; }
-
-
-.ultimas-apuestas {
-  width: 100%;
+.ruleta{
+  position:relative;
   margin-bottom: 20px;
+  border-radius: 50%;
+  height: 500px;
+  width: 500px;
+  background-image: url(imagenes/ruletaa.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: transform 3s ease-out;
+}
+/* Agrega esto en tu archivo styles.css */
+.desactivado {
+    pointer-events: none; /* Ignora todos los clics y eventos del mouse */
+    opacity: 0.5;         /* Lo hace semitransparente para que parezca deshabilitado */
 }
 
-.ultimas-apuestas table {
-  width: 100%;
-  border-collapse: collapse;
-  
+.mesa-ruleta {
+    background-color: #005028; /* Verde fieltro oscuro */
+    border: 10px solid #6b4a2f; /* Borde de madera */
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+}
+.mesa.ruleta table {
+    border-collapse: collapse; /* Une los bordes de las celdas */
+    color: white;
 }
 
-.ultimas-apuestas th, .ultimas-apuestas td {
-  border: 1px solid #6A0DAD;
-  padding: 8px;
-  text-align: center;
+/* Estilos para todas las celdas */
+.mesa-ruleta td {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #a0a0a0;
+    text-align: center;
+    font-size: 1.4em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.ultimas-apuestas th {
-  background-color: #6A0DAD;
-  color: #fff;
+td:not(.vacio):hover {
+    background-color: #ffd700; /* Color oro */
+    color: black;
+    transform: scale(1.08);
+    z-index: 10;
+    position: relative;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
 }
 
-.ultimas-apuestas tbody tr:nth-child(odd) {
-  background-color: rgba(255,255,255,0.05);
+/* Colores de las celdas de números */
+.cero { background-color: #006400; }
+.rojo { background-color: #b22222; }
+.negro { background-color: #1c1c1c; }
+
+/* Apuestas externas y de columna */
+.apuesta-externa,
+.apuesta-columna {
+    background-color: #006400; /* Verde un poco más claro */
+    font-size: 1.2em;
+    height: 50px;
+}
+
+.apuesta-columna {
+    writing-mode: vertical-rl; /* Pone el texto en vertical */
+    transform: rotate(180deg);
+}
+
+/* Celda vacía para alinear el diseño */
+.vacio {
+    border: none;
+}
+
+/* Estilo para los diamantes de Rojo/Negro */
+.diamante {
+    width: 25px;
+    height: 25px;
+    margin: auto;
+    transform: rotate(45deg);
+}
+
+/* Asigna el color al diamante dentro de la celda */
+.apuesta-externa.rojo .diamante { background-color: #b22222; }
+.apuesta-externa.negro .diamante { background-color: #1c1c1c; }
+
+
+/* Estilo para la celda que el usuario selecciona */
+td.seleccionado {
+    background-color: #ffd700; /* Color oro */
+    color: black;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+    border: 3px solid white;
+}
+
+/* Estilo para el botón cuando está deshabilitado */
+.boton-accion:disabled {
+    background-color: #555;
+    color: #999;
+    cursor: not-allowed; /* Cambia el cursor para indicar que no se puede hacer clic */
+    transform: none;
+    box-shadow: none;
+}
+
+/* Contenedor y estilos para el mensaje de resultado */
+.contenedor-mensaje {
+    text-align: center;
+    margin-top: 20px;
+    height: 50px; /* Altura fija para evitar que la página salte */
+}
+
+#resultado-mensaje {
+    font-size: 2em;
+    font-weight: bold;
+    transition: color 0.5s ease;
+}
+
+/* Clases para cambiar el color del mensaje */
+.ganaste {
+    color: #28a745; /* Verde de victoria */
+}
+
+.perdiste {
+    color: #dc3545; /* Rojo de derrota */
+}
+
+.info {
+    color: #ffffff; /* Blanco para mensajes normales */
 }
 
 
-.botones-ruleta {
-  display: flex;
-  gap: 15px;
-  margin-top: 20px;
-  flex: 1 1 90%;
+/* Estilo compartido para ambos botones */
+.boton-accion {
+    display: inline-block; /* Permite aplicar padding y margin */
+    background-color: #006400; /* Mismo verde que las apuestas */
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 15px 30px;
+    border: 2px solid #a0a0a0;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none; /* Quita el subrayado del enlace */
+    margin: 0 10px; /* Espacio entre los botones */
+    transition: all 0.3s ease; /* Transición suave para todos los efectos */
 }
 
-.button-ruleta {
-  padding: 10px 30px;
-  border-radius: 8px;
-  background-color: rgb(61, 8, 206);
-  font-weight: bold;
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.button-ruleta:hover {
-  background-color: rgb(32, 201, 46);
-}
-
-.link-perfil {
-  padding: 10px 20px;
-  border-radius: 8px;
-  background-color: #FFD700;
-  color: #1E1E2E;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s ease;
-}
-
-.link-perfil:hover {
-  background-color: #b49a05;
+/* Efecto al pasar el cursor por encima */
+.boton-accion:hover {
+    background-color: #ffd700; /* Color oro al pasar el cursor */
+    color: #1c1c1c; /* Texto oscuro para contraste */
+    transform: translateY(-3px); /* Efecto de "levantarse" un poco */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Sombra para dar profundidad */
 }
 
 
+/* ... (todos tus estilos anteriores de la ruleta) ... */
 
-/*----------------------------------TRANSACCION----------------------*/
+/* ESTILOS NUEVOS Y MODIFICADOS */
+
+/* Info del usuario y Saldo */
+.info-usuario {
+    color: white;
+    font-size: 1.5em;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+#saldo-usuario {
+    color: #ffd700; /* Color oro */
+}
+
+/* Indicador visual para casillas con apuestas activas (Ficha) */
+.apuesta-activa {
+    position: relative;
+}
+
+.apuesta-activa::after {
+    content: attr(data-monto); /* Muestra el monto de la apuesta */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #3a8dca; /* Azul de ficha */
+    color: white;
+    font-size: 0.7em;
+    font-weight: bold;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    z-index: 5;
+    pointer-events: none; /* Para que no interfiera con el clic en la celda */
+}
+
+/* Modal de Apuestas */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-contenido {
+    background-color: #2c2c2c;
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid #ffd700;
+    color: white;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+}
+
+.modal-contenido h3 {
+    margin-top: 0;
+    font-size: 1.8em;
+}
+
+.form-group {
+    margin: 20px 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.form-group input {
+    width: 80%;
+    padding: 10px;
+    font-size: 1.2em;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background-color: #444;
+    color: white;
+    text-align: center;
+}
+
+/* Para quitar las flechas del input number en algunos navegadores */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.modal-botones {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.boton-modal {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    min-width: 100px;
+}
+
+.boton-modal:hover {
+    transform: scale(1.05);
+}
+
+.confirmar { background-color: #28a745; color: white; }
+.cancelar { background-color: #6c757d; color: white; }
+.eliminar { background-color: #dc3545; color: white; }
+
+/* Clase para ocultar elementos */
+.oculto {
+    opacity: 0;
+    pointer-events: none; /* Importante para que no sea interactivo */
+}
+
+.historial-container {
+    color: white;
+    text-align: center;
+    margin-top: 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 100%;
+}
+
+.historial-container h4 {
+    margin: 0 0 10px 0;
+    font-weight: normal;
+    color: #ccc;
+}
+
+.historial-numeros-display {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.numero-historial {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1em;
+    color: white;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+}
+
+/* Colores para las bolitas del historial */
+.historial-rojo { background-color: #b22222; }
+.historial-negro { background-color: #1c1c1c; }
+.historial-cero { background-color: #006400; }
+
+
+/* ----------------------------------TRANSACCION---------------------- */
 body.body-transaccion{
   gap: 150px;
 }
@@ -687,14 +1002,13 @@ main.main-transaccion{
 }
 
 .transaccion-container {
-  background: rgba(20, 27, 46, 0.95);
+  background: rgb(20 27 46 / 95%);
   padding: 40px;
   border-radius: 12px;
   max-width: 400px;
   text-align: center;
-  box-shadow: 0 0 20px rgba(133, 2, 255, 0.5);
+  box-shadow: 0 0 20px rgb(133 2 255 / 50%);
 }
-
 
 .transaccion-titulo {
   font-size: 22px;
@@ -703,7 +1017,6 @@ main.main-transaccion{
   color: #FFD700;
 }
 
-
 .transaccion-opciones {
   display: flex;
   justify-content: space-between;
@@ -711,19 +1024,17 @@ main.main-transaccion{
   flex-wrap: wrap;
 }
 
-
 .transaccion-link {
   flex: 1 1 45%; 
   text-decoration: none;
   padding: 15px 0;
   border-radius: 10px;
   font-weight: bold;
-  color: #FFFFFF;
+  color: #FFF;
   text-align: center;
   transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  box-shadow: 0 0 15px rgb(0 0 0 / 30%);
 }
-
 
 .depositar-link {
   background-color: #50C878;
@@ -731,9 +1042,8 @@ main.main-transaccion{
 
 .depositar-link:hover {
   background-color: #3DA766;
-  box-shadow: 0 0 20px rgba(77, 167, 102, 0.7);
+  box-shadow: 0 0 20px rgb(77 167 102 / 70%);
 }
-
 
 .retirar-link {
   background-color: #FFD700;
@@ -742,12 +1052,10 @@ main.main-transaccion{
 
 .retirar-link:hover {
   background-color: #E6C200;
-  box-shadow: 0 0 20px rgba(230, 194, 0, 0.7);
+  box-shadow: 0 0 20px rgb(230 194 0 / 70%);
 }
 
-
-
-/*--------------------DEPOSITO---------------------*/
+/* --------------------DEPOSITO--------------------- */
 main.main-depositar{
   margin-top: 200px;
   display: flex;
@@ -755,15 +1063,15 @@ main.main-depositar{
   justify-content: center;
   align-items: center;
 }
+
 .deposito-container {
-  background: rgba(20, 27, 46, 0.9);
+  background: rgb(20 27 46 / 90%);
   padding: 30px;
   border-radius: 12px;
   width: 400px;
   text-align: center;
-  box-shadow: 0 0 30px  rgba(133, 2, 255, 0.5);
+  box-shadow: 0 0 30px  rgb(133 2 255 / 50%);
 }
-
 
 .deposito-titulo {
   margin-bottom: 20px;
@@ -771,7 +1079,6 @@ main.main-depositar{
   font-weight: bold;
   color: #FFD700; /* Dorado casino */
 }
-
 
 .deposito-saldo {
   margin-bottom: 20px;
@@ -782,7 +1089,6 @@ main.main-depositar{
   font-weight: bold;
   color: #50C878; 
 }
-
 
 .deposito-form {
   display: flex;
@@ -803,18 +1109,17 @@ main.main-depositar{
   font-size: 16px;
   outline: none;
   background: #1E1E2E;
-  color: #FFFFFF;
+  color: #FFF;
 }
 
 .deposito-input:focus {
   border-color: #FFD700;
 }
  
-
 .deposito-boton {
   padding: 12px;
   background-color: #50C878;
-  color: #FFFFFF;
+  color: #FFF;
   font-size: 16px;
   font-weight: bold;
   border: none;
@@ -827,7 +1132,7 @@ main.main-depositar{
   background-color: #3DA766;
 }
 
-/*------------------RETIRAR--------------------*/
+/* ------------------RETIRAR-------------------- */
 
 main.main-retirar{
   margin-top: 150px;
@@ -836,15 +1141,15 @@ main.main-retirar{
   justify-content: center;
   align-items: center;
 }
+
 .retirar-container {
-  background: rgba(20, 27, 46, 0.9);
+  background: rgb(20 27 46 / 90%);
   padding: 30px;
   border-radius: 12px;
   width: 400px;
   text-align: center;
-  box-shadow: 0 0 20px rgba(133, 2, 255, 0.5);
+  box-shadow: 0 0 20px rgb(133 2 255 / 50%);
 }
-
 
 .retirar-titulo {
   margin-bottom: 20px;
@@ -853,17 +1158,10 @@ main.main-retirar{
   color: #FFD700;
 }
 
-
 .retirar-saldo {
   margin-bottom: 20px;
   font-size: 18px;
 }
-
-.saldo-valor {
-  font-weight: bold;
-  color: #50C878;
-}
-
 
 .retirar-form {
   display: flex;
@@ -884,13 +1182,12 @@ main.main-retirar{
   font-size: 16px;
   outline: none;
   background: #1E1E2E;
-  color: #FFFFFF;
+  color: #FFF;
 }
 
 .retirar-input:focus {
   border-color: #FFD700;
 }
-
 
 .retirar-boton {
   padding: 12px;

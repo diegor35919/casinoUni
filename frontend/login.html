@@ -27,18 +27,30 @@
   </nav>
 </header>
    <main>
-    <section class="form-login">
+    <div class="form-login">
         <h2>Iniciar Sesion</h2>
-        <input class="controles" type="text" name="apellidos" id="apellidos" placeholder="Ingrese su nombre de usuario">
-        <input class="controles" type="password" name="password" id="password" placeholder="Ingrese su contraseña">
-        <p>Estoy de acuerdo con <a href="#">Terminos y Condiciones</a></p>
-        <input class="botones" type="submit" value="Iniciar Sesion">
+        <form method="post">
+            <div>
+                <label for="apellidos">Nombre de usuario</label>
+                <input class="controles" type="text" name="apellidos" id="apellidos" placeholder="Ingrese su nombre de usuario" required>
+            </div>
+            <div>
+                <label for="password">Contraseña</label>
+                <input class="controles" type="password" name="password" id="password" placeholder="Ingrese su contraseña" required>
+            </div>
+            <p>Estoy de acuerdo con <a href="#">Terminos y Condiciones</a></p>
+        <button type="submit" class="botones">Iniciar Sesión</button>
         <p><a href="registro.html">¿No tienes cuenta?</a></p>
-    </section>
+        </form>
+    </div>
 </main>
-<footer>
-    <p>&copy; 2024 AuraBet. Todos los derechos reservados.</p>
-
-</footer>
+<footer class="footer1">
+        <h1>Contacto</h1>
+        <ul>
+            <li>Gmail: CasinoAuraBet@gmail.com</li>
+            <li>Telefono: +5697845890</li>
+        </ul>
+    </footer>
+    <script src="js/global.js"></script>
 </body>
 </html>

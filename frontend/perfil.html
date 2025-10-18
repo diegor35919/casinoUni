@@ -25,7 +25,7 @@
     </div>
   </nav>
 </header>
-<main>
+<main class="perfil-container">
     <section class="perfil">
         <h2>Perfil de usuario</h2>
         <div class="perfil-info">
@@ -35,13 +35,12 @@
                 <p><strong>Correo</strong> jugador123@mail.com</p>
             </div>
         </div>
-
         <div class="perfil-saldo">
-            <h3>Saldo acual: <span class="saldo"> $100.000</span></h3>
+            <h3>Saldo actual: <span class="saldo" id="saldo-perfil">$0</span></h3>
         </div>
 
         <div class="perfil-transacciones">
-            <h3>Ultimas transacciones</h3>
+            <h3>Últimas Transacciones (Depósitos/Retiros)</h3>
             <table>
                 <thead>
                     <tr>
@@ -50,24 +49,41 @@
                         <th>Monto</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr><td>28/08/2025</td><td>Depósito</td><td>+ $500</td></tr>
-                    <tr><td>29/08/2025</td><td>Apuesta</td><td>- $100</td></tr>
-                    <tr><td>29/08/2025</td><td>Ganancia</td><td>+ $200</td></tr>
-                    <tr><td>30/08/2025</td><td>Apuesta</td><td>- $50</td></tr>
-                    <tr><td>30/08/2025</td><td>Depósito</td><td>+ $300</td></tr>
-                </tbody>
+                <tbody id="historial-transacciones-body">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="perfil-transacciones">
+            <h3>Últimas Apuestas (Ruleta)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Monto</th>
+                        <th>Resultado</th> 
+                    </tr>
+                </thead>
+                <tbody id="historial-apuestas-body">
+                    </tbody>
             </table>
         </div>
 
         <div class="perfil-boton">
             <a href="ruleta.html" class="boton-principal">Ir a la mesa de Ruleta</a>
         </div>
-    </section>
-</main>
+        </section>
+    </main>
 
-<footer>
-    <p>&copy; 2024 AuraBet. Todos los derechos reservados.</p>
-</footer>
+<footer class="footer1">
+        <h1>Contacto</h1>
+        <ul>
+            <li>Gmail: CasinoAuraBet@gmail.com</li>
+            <li>Telefono: +5697845890</li>
+        </ul>
+    </footer>
+    <script src="js/perfil.js"></script>
+<script src="js/global.js"></script>
 </body>
 </html>

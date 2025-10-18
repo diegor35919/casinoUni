@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AuraBet - Desarrolladores</title>
+    <title>AuraBet - Ruleta</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="body-ruleta">
@@ -24,94 +24,113 @@
         <div class="icono-user">
             <a href="perfil.html"><img src="imagenes/user.png" alt="registro"></a>
         </div>
-    <div class="boton-right"><button><a href="registro.html">Registrarse</a></button>
+        <div class="navbar-saldo">
+      Saldo: $<span id="navbar-saldo-valor">0</span>
     </div>
-     <div class="boton-right"><button><a href="login.html">Iniciar Sesion</a></button>
+    <div class="boton-right"><a href="registro.html" class="boton-enlace">Registrarse</a>
     </div>
+     <div class="boton-right">
+        <a href="login.html" class="boton-enlace">Iniciar Sesion</a></div>
   </nav>
     </header>
     <main class="main-ruleta">
-  <div class="container-ruleta">
-    
-    <img src="imagenes/ruletaeu.png" alt="Ruleta Europea" class="ruleta-img">
-    
-    
-    <div class="estado-ruleta">
-      <span>Estado del juego: <strong>Recibiendo apuestas</strong></span>
-    </div>
+        <div class="container-ruleta">
 
-    
-    <div class="saldo-ruleta">
-      Saldo disponible: <strong>$100.000</strong>
-    </div>
+            <div class="info-usuario">
+                Saldo Disponible: <span id="saldo-usuario">$1000</span>
+            </div>
 
-    
-    <div class="ultimos-ganadores">
-      <h3>Últimos 5 números ganadores</h3>
-      <ul>
-        <li><span class="numero-rojo">7</span></li>
-        <li><span class="numero-negro">32</span></li>
-        <li><span class="numero-rojo">19</span></li>
-        <li><span class="numero-verde">0</span></li>
-        <li><span class="numero-negro">26</span></li>
-      </ul>
-    </div>
+            <div class="juego-ruleta">
+                <svg class="flecha-ruleta" xmlns="http://www.w3.org/2000/svg" width="116" height="116" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 4v8h3.586a1 1 0 0 1 .707 1.707l-6.586 6.586a1 1 0 0 1 -1.414 0l-6.586 -6.586a1 1 0 0 1 .707 -1.707h3.586v-8a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1z" />
+                </svg>
+                <div class="ruleta"></div>
+            </div>
 
-    
-    <div class="ultimas-apuestas">
-      <h3>Últimas 5 apuestas realizadas</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Tipo</th>
-            <th>Monto</th>
-            <th>Resultado</th>
-            <th>Variación Saldo</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Rojo</td>
-            <td>$100</td>
-            <td>Gana</td>
-            <td>+100</td>
-          </tr>
-          <tr>
-            <td>Negro</td>
-            <td>$50</td>
-            <td>Pierde</td>
-            <td>-50</td>
-          </tr>
-          <tr>
-            <td>Pleno 7</td>
-            <td>$20</td>
-            <td>Gana</td>
-            <td>+700</td>
-          </tr>
-          <tr>
-            <td>Par</td>
-            <td>$30</td>
-            <td>Pierde</td>
-            <td>-30</td>
-          </tr>
-          <tr>
-            <td>Docena 1</td>
-            <td>$50</td>
-            <td>Gana</td>
-            <td>+100</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+            <div class="mesa-ruleta">
+                <table>
+                    <tr>
+                        <td class="cero apostable" rowspan="3" data-apuesta="numero" data-valor="0">0</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="3">3</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="6">6</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="9">9</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="12">12</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="15">15</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="18">18</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="21">21</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="24">24</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="27">27</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="30">30</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="33">33</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="36">36</td>
+                        <td class="apuesta-columna apostable" data-apuesta="columna" data-valor="3">2 to 1</td>
+                    </tr>
+                    <tr>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="2">2</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="5">5</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="8">8</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="11">11</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="14">14</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="17">17</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="20">20</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="23">23</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="26">26</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="29">29</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="32">32</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="35">35</td>
+                        <td class="apuesta-columna apostable" data-apuesta="columna" data-valor="2">2 to 1</td>
+                    </tr>
+                    <tr>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="1">1</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="4">4</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="7">7</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="10">10</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="13">13</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="16">16</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="19">19</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="22">22</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="25">25</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="28">28</td>
+                        <td class="numero negro apostable" data-apuesta="numero" data-valor="31">31</td>
+                        <td class="numero rojo apostable" data-apuesta="numero" data-valor="34">34</td>
+                        <td class="apuesta-columna apostable" data-apuesta="columna" data-valor="1">2 to 1</td>
+                    </tr>
+                    <tr>
+                        <td class="vacio"></td>
+                        <td class="apuesta-externa apostable" colspan="4" data-apuesta="docena" data-valor="1">1st 12</td>
+                        <td class="apuesta-externa apostable" colspan="4" data-apuesta="docena" data-valor="2">2nd 12</td>
+                        <td class="apuesta-externa apostable" colspan="4" data-apuesta="docena" data-valor="3">3rd 12</td>
+                        <td class="vacio"></td>
+                    </tr>
+                    <tr>
+                        <td class="vacio"></td>
+                        <td class="apuesta-externa apostable" colspan="2" data-apuesta="mitad" data-valor="bajo">1-18</td>
+                        <td class="apuesta-externa apostable" colspan="2" data-apuesta="paridad" data-valor="par">EVEN</td>
+                        <td class="apuesta-externa rojo apostable" colspan="2" data-apuesta="color" data-valor="rojo"><div class="diamante"></div></td>
+                        <td class="apuesta-externa negro apostable" colspan="2" data-apuesta="color" data-valor="negro"><div class="diamante"></div></td>
+                        <td class="apuesta-externa apostable" colspan="2" data-apuesta="paridad" data-valor="impar">ODD</td>
+                        <td class="apuesta-externa apostable" colspan="2" data-apuesta="mitad" data-valor="alto">19-36</td>
+                        <td class="vacio"></td>
+                    </tr>
+                </table>
+            </div>
 
-    
-    <div class="botones-ruleta">
-      <button class="button-ruleta" type="submit">Tirar</button>
-      <a href="perfil.html" class="link-perfil">Volver al perfil</a>
-    </div>
+            <div class="historial-container">
+                <h4>Últimos Números:</h4>
+                <div id="historial-numeros-display" class="historial-numeros-display">
+                    </div>
+            </div>
 
-  </div>
-</main>
+            <div class="contenedor-mensaje">
+                <h2 id="resultado-mensaje">Selecciona una casilla para apostar</h2>
+            </div>
+
+            <div class="contenedor-acciones">
+                <a href="perfil.html" class="boton-accion" id="link-perfil">Volver al Perfil</a>
+                <button class="boton-accion" id="button-ruleta" disabled>Girar Ruleta</button>
+            </div>
+        </div>
+    </main>
 
     <footer class="footer1">
         <h1>Contacto</h1>
@@ -120,7 +139,23 @@
             <li>Telefono: +5697845890</li>
         </ul>
     </footer>
+    <div id="modal-apuesta" class="modal-overlay oculto">
+        <div class="modal-contenido">
+            <h3 id="modal-titulo">Realizar Apuesta</h3>
+            <p>Saldo disponible: <span id="modal-saldo">$1000</span></p>
+            <div class="form-group">
+                <label for="monto-apuesta">Monto a apostar:</label>
+                <input type="number" id="monto-apuesta" placeholder="Ej: 100" min="1">
+            </div>
+            <div class="modal-botones">
+                <button id="btn-confirmar-apuesta" class="boton-modal confirmar">Confirmar</button>
+                <button id="btn-cancelar-apuesta" class="boton-modal cancelar">Cancelar</button>
+                <button id="btn-eliminar-apuesta" class="boton-modal eliminar oculto">Eliminar Apuesta</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/ruleta.js"></script>
+    <script src="js/global.js"></script>
+    <script src="js/transacciones.js"></script>
 </body>
-
-
 </html>
