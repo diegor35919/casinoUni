@@ -17,9 +17,6 @@
 }
 
 
-
-
-
 .form-login{
   width: 450px;
   background: var(--azul-superficie);
@@ -244,14 +241,13 @@ footer{
 }
 .boton-right-cs{
   margin-left: auto;
-}
-.boton-right-cs button{
   margin-right: 20px;
-  border: none;
-  cursor: pointer;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-size: 1rem;
+  padding: 10px 15px; /* Ajusta el relleno a tu gusto */
+  text-decoration: none; /* Quita el subrayado del enlace */
+  border-radius: 10px; /* Bordes redondeados */
+  font-weight: bold;
+  cursor: pointer; /* Para que aparezca la manito */
+  background-color: var(--violeta-aura);
 }
 
 .boton-enlace {
