@@ -8,17 +8,17 @@
     --texto-secundario: #A7A7B4;
     --fuente: 'Segoe UI', tahoma, geneva, verdana, sans-serif;
 }
-
-main {
-  flex-grow: 1;
-}
-
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     background-repeat: no-repeat;
+
 }
+
+
+
+
 
 .form-login{
   width: 450px;
@@ -32,29 +32,24 @@ main {
   color: var(--texto-claro);
   border: 3px solid var(--dorado-mistico);
 }
-
 .form-login h2{
   font-size: 24px;
   margin-bottom: 20px;
   text-align: center;
 }
-
 .form-login p{
   height: 40px;
   text-align: center;
   font-size: 18px;
 }
-
 .form-login a{
   color: var(--texto-claro);
   text-decoration: none;
 }
-
 .form-login a:hover{
   color: var(--verde-esmeralda);
   text-decoration: underline;
 }
-
 .form-login .botones{
   width: 100%;
   background: var(--violeta-aura);
@@ -65,7 +60,6 @@ main {
   font-size: 16px;
   font-family: var(--fuente);
 }
-
 .form-registro{
   width: 450px;
   background: var(--azul-superficie);
@@ -78,13 +72,11 @@ main {
   color: var(--texto-claro);
   border: 3px solid var(--dorado-mistico);
 }
-
 .form-registro h2{
   font-size: 24px;
   margin-bottom: 20px;
   text-align: center;
 }
-
 .controles{
   width: 100%;
   background: var(--azul-superficie);
@@ -96,23 +88,19 @@ main {
   color: var(--texto-claro);
   font-size: 18px;
 }
-
 .form-registro p{
   height: 40px;
   text-align: center;
   font-size: 18px;
 }
-
 .form-registro a{
   color: var(--texto-claro);
   text-decoration: none;
 }
-
 .form-registro a:hover{
   color: var(--verde-esmeralda);
   text-decoration: underline;
 }
-
 .form-registro .botones{
   width: 100%;
   background: var(--violeta-aura);
@@ -123,7 +111,17 @@ main {
   font-size: 16px;
   font-family: var(--fuente);
 }
-
+.terminos-checkbox{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#terminos{
+  margin-bottom: 15px;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
 .bienvenida{
   width: 450px;
   background: var(--azul-superficie);
@@ -135,30 +133,26 @@ main {
   color: var(--texto-claro);
   border: 3px solid var(--dorado-mistico);
 }
-
 .bienvenida h1{
   font-size: 32px;
   margin-bottom: 20px;
   text-align: center;
   color: var(--dorado-mistico);
 }
-
 .bienvenida h3{
   font-size: 20px;
   margin-bottom: 20px;
   text-align: center;
   color: var(--texto-claro);
 }
-
 .bienvenida img{
   display: block;
-  margin: 20px auto;
+  margin: 20px auto 20px auto;
   max-width: 100%;
 }
-
-.jugar{
+.bienvenida .jugar{
   display: block;
-  margin: 0 80px;
+  margin: 0 auto;
   font-size: 18px;
   text-align: center;
   font-weight: bold;
@@ -176,7 +170,7 @@ body{
     flex-direction: column;
     margin: 0;
     font-family: var(--fuente);
-    background-image: url("imagenes/LogoAuraBet.png");
+    background-image: url(imagenes/LogoAuraBet.png);
     backdrop-filter: blur(10px);
     background-size: cover;
     background-position: center;
@@ -184,7 +178,6 @@ body{
     color: var(--texto-claro);
     min-height: 100vh;
 }
-
 button{
   background-color: var(--violeta-aura);
   border: none;
@@ -194,7 +187,6 @@ button{
   font-weight: bold;
   cursor: pointer;
 }
-
 a{
     text-decoration: none;
     color: var(--texto-claro);
@@ -206,12 +198,11 @@ footer{
   text-align: center;
   padding: 10px 0;
   width: 100%;
-  box-shadow: 0 0 200px var(--violeta-aura);
+  box-shadow: 0 0px 200px var(--violeta-aura);
   font-size: 14px;
   font-family: var(--fuente);
   margin-top: 100px;
 }
-
 .navbar {
   background-color: var(--azul-superficie); /* Color de fondo del menú */
   overflow: hidden; /* Para que no se desborde si los elementos son muy anchos */
@@ -222,14 +213,12 @@ footer{
   width: 100%; /* Asegura que el menú ocupe todo el ancho de la pantalla */
   box-sizing: border-box; /* Incluye el padding en el ancho total */
   position: fixed; /* Fija el menú en la parte superior */
-  box-shadow: 0 0 200px var(--violeta-aura); /* Sombra para dar profundidad */
+  box-shadow: 0 0px 200px var(--violeta-aura); /* Sombra para dar profundidad */
   top: 0; /* Fija el menú en la parte superior */
 }
-
 .navbar a{
     border-radius: 10px;
 }
-
 .logo-left {
   color: var(--texto-claro); /* Color del texto o logo */
   margin-right: auto; 
@@ -239,28 +228,23 @@ footer{
     display: flex;
     align-items: center;
 }
-
 .icono-user {
     margin-left: auto; /* Empuja el icono a la derecha */
     margin-right: 20px ;
 }
-
 .icono-user img {
     width: 40px;
     height: 40px;
     background: var(--violeta-aura);
     border-radius: 50%;
 }
-
 .icono-user a {
     display: flex;
     align-items: center;
 }
-
 .boton-right-cs{
   margin-left: auto;
 }
-
 .boton-right-cs button{
   margin-right: 20px;
   border: none;
@@ -298,21 +282,17 @@ footer{
   padding: 0;
   display: flex; /* Alinear los elementos de la lista horizontalmente */ 
 }
-
 .nav-links li a{
   margin-right: 40px; /* Espacio entre los elementos del menú */
     margin-left: 40px;
     font-size: 1.2em; /* Tamaño de la fuente */
 }
-
 .nav-links li:first-child a {
   margin-left: auto; 
 }
-
 .nav-links li:last-child a {
   margin-right: auto; 
 }
-
 .nav-links a {
   color: white; /* Color del enlace */
   text-decoration: none; /* Quita el subrayado de los enlaces */
@@ -326,7 +306,7 @@ footer{
 /* PERFIL */
 .perfil {
   max-width: 800px;
-  margin: 140px auto 50px;
+  margin: 140px auto 50px auto;
   background: var(--azul-superficie);
   border: 2px solid var(--dorado-mistico);
   border-radius: 15px;
@@ -334,13 +314,11 @@ footer{
   text-align: center;
   box-shadow: 0 0 20px var(--dorado-mistico);
 }
-
 .perfil h2{
   display: flex;
   justify-content: center;
   margin-bottom: 20px;
 } 
-
 .perfil-info {
   display: flex;
   align-items: center;
@@ -348,55 +326,45 @@ footer{
   gap: 20px; 
   margin-bottom: 20px;
 }
-
 .perfil-info p{
   display: flex;
   margin-top: 5px;
   margin-bottom: 5px;
 }
-
 .avatar {
   width: 100px;
   height: 100px;
   border-radius: 50%;
   border: 3px solid var(--dorado-mistico);
 }
-
 .perfil-saldo .saldo {
   color: var(--dorado-mistico);
   font-size: 1.5em;
   font-weight: bold;
 }
-
 .perfil-transacciones {
   margin-top: 20px;
 }
-
 .perfil-transacciones table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
 }
-
 .perfil-transacciones th,
 .perfil-transacciones td {
   border: 1px solid var(--violeta-aura);
   padding: 10px;
 }
-
 .perfil-transacciones th {
   background-color: var(--azul-superficie);
   color: var(--dorado-mistico);
 }
-
 .perfil-transacciones tr:nth-child(even) {
-  background-color: rgb(255 255 255 / 5%);
+  background-color: rgba(255,255,255,0.05);
 }
-
 .perfil-boton {
   margin-top: 30px;
 }
-
 .boton-principal{
    padding: 10px 20px; /* Espacio dentro del botón */
     background-color: var(--violeta-aura); /* Color de fondo del botón */
@@ -410,25 +378,26 @@ footer{
 .footer1 {
   width: 100%;
   background: var(--azul-superficie);
-  padding: 20px 40px;
-  box-shadow: 0 -2px 10px rgb(0 0 0 / 50%);
+  text-align: center;
+  padding: 20px 0;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
   color: var(--texto-claro);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
 .footer1 h3 {
-  margin: 0;
+  margin: 0 0 10px 0;
 }
 
 .footer1 ul {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
-  gap: 25px;
 }
+
+.footer1 ul li {
+  margin: 5px 0;
+}
+
 
 .perfil-transacciones .ganancia {
     color: #28a745; /* Verde */
@@ -458,11 +427,11 @@ div.container-main-footer{
 .main-des {
   width: 90%;
   max-width: 900px;
-  background: rgb(20 27 46 / 95%);
+  background: rgba(20,27,46,0.95);
   border-radius: 12px;
   margin: 40px 0;
   padding: 30px;
-  box-shadow: 0 0 30px rgb(133 2 255 / 50%);
+  box-shadow: 0 0 30px rgba(133,2,255,0.5);
 }
 
 .container-logo-des {
@@ -507,7 +476,7 @@ div.container-main-footer{
 
 
 
-/* ------------------------REGLAS----------------------- */
+/*------------------------REGLAS-----------------------*/
 
 div.container-rules-footer{
   width:100%;
@@ -522,11 +491,11 @@ div.container-rules-footer{
 .main-rules {
   width: 90%;
   max-width: 900px;
-  background: rgb(20 27 46 / 95%);
+  background: rgba(20,27,46,0.95);
   border-radius: 12px;
   margin: 40px 0;
   padding: 30px;
-  box-shadow: 0 0 30px rgb(133 2 255 / 50%);
+  box-shadow: 0 0 30px rgba(133,2,255,0.5);
 }
 
 .ruleta-logo {
@@ -587,11 +556,9 @@ ol {
   list-style: circle;
   margin-left: 20px;
 }
-
 .sub-reglas2 li,.sub-reglas3 li{
 margin-bottom: 3px;  
 }
-
 .table-container {
   overflow-x: auto;
   margin: 20px 0;
@@ -614,11 +581,16 @@ margin-bottom: 3px;
 }
 
 .tabla-rules tbody tr:nth-child(even) {
-  background-color: rgb(255 255 255 / 5%);
+  background-color: rgba(255,255,255,0.05);
 }
 
 
-/* -------------------------RULETA----------------------------- */
+
+
+
+
+
+/*-------------------------RULETA-----------------------------*/
 
 main.main-ruleta {
   margin-top: 150px;
@@ -915,7 +887,9 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 input[type="number"] {
+  -webkit-appearance: textfield;
   -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .modal-botones {
@@ -1004,7 +978,9 @@ input[type="number"] {
 .historial-cero { background-color: #006400; }
 
 
-/* ----------------------------------TRANSACCION---------------------- */
+
+
+/*----------------------------------TRANSACCION----------------------*/
 body.body-transaccion{
   gap: 150px;
 }
@@ -1017,13 +993,14 @@ main.main-transaccion{
 }
 
 .transaccion-container {
-  background: rgb(20 27 46 / 95%);
+  background: rgba(20, 27, 46, 0.95);
   padding: 40px;
   border-radius: 12px;
   max-width: 400px;
   text-align: center;
-  box-shadow: 0 0 20px rgb(133 2 255 / 50%);
+  box-shadow: 0 0 20px rgba(133, 2, 255, 0.5);
 }
+
 
 .transaccion-titulo {
   font-size: 22px;
@@ -1032,6 +1009,7 @@ main.main-transaccion{
   color: #FFD700;
 }
 
+
 .transaccion-opciones {
   display: flex;
   justify-content: space-between;
@@ -1039,17 +1017,19 @@ main.main-transaccion{
   flex-wrap: wrap;
 }
 
+
 .transaccion-link {
   flex: 1 1 45%; 
   text-decoration: none;
   padding: 15px 0;
   border-radius: 10px;
   font-weight: bold;
-  color: #FFF;
+  color: #FFFFFF;
   text-align: center;
   transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgb(0 0 0 / 30%);
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
 }
+
 
 .depositar-link {
   background-color: #50C878;
@@ -1057,8 +1037,9 @@ main.main-transaccion{
 
 .depositar-link:hover {
   background-color: #3DA766;
-  box-shadow: 0 0 20px rgb(77 167 102 / 70%);
+  box-shadow: 0 0 20px rgba(77, 167, 102, 0.7);
 }
+
 
 .retirar-link {
   background-color: #FFD700;
@@ -1067,10 +1048,12 @@ main.main-transaccion{
 
 .retirar-link:hover {
   background-color: #E6C200;
-  box-shadow: 0 0 20px rgb(230 194 0 / 70%);
+  box-shadow: 0 0 20px rgba(230, 194, 0, 0.7);
 }
 
-/* --------------------DEPOSITO--------------------- */
+
+
+/*--------------------DEPOSITO---------------------*/
 main.main-depositar{
   margin-top: 200px;
   display: flex;
@@ -1078,15 +1061,15 @@ main.main-depositar{
   justify-content: center;
   align-items: center;
 }
-
 .deposito-container {
-  background: rgb(20 27 46 / 90%);
+  background: rgba(20, 27, 46, 0.9);
   padding: 30px;
   border-radius: 12px;
   width: 400px;
   text-align: center;
-  box-shadow: 0 0 30px  rgb(133 2 255 / 50%);
+  box-shadow: 0 0 30px  rgba(133, 2, 255, 0.5);
 }
+
 
 .deposito-titulo {
   margin-bottom: 20px;
@@ -1094,6 +1077,7 @@ main.main-depositar{
   font-weight: bold;
   color: #FFD700; /* Dorado casino */
 }
+
 
 .deposito-saldo {
   margin-bottom: 20px;
@@ -1104,6 +1088,7 @@ main.main-depositar{
   font-weight: bold;
   color: #50C878; 
 }
+
 
 .deposito-form {
   display: flex;
@@ -1124,17 +1109,18 @@ main.main-depositar{
   font-size: 16px;
   outline: none;
   background: #1E1E2E;
-  color: #FFF;
+  color: #FFFFFF;
 }
 
 .deposito-input:focus {
   border-color: #FFD700;
 }
  
+
 .deposito-boton {
   padding: 12px;
   background-color: #50C878;
-  color: #FFF;
+  color: #FFFFFF;
   font-size: 16px;
   font-weight: bold;
   border: none;
@@ -1147,7 +1133,7 @@ main.main-depositar{
   background-color: #3DA766;
 }
 
-/* ------------------RETIRAR-------------------- */
+/*------------------RETIRAR--------------------*/
 
 main.main-retirar{
   margin-top: 150px;
@@ -1156,15 +1142,15 @@ main.main-retirar{
   justify-content: center;
   align-items: center;
 }
-
 .retirar-container {
-  background: rgb(20 27 46 / 90%);
+  background: rgba(20, 27, 46, 0.9);
   padding: 30px;
   border-radius: 12px;
   width: 400px;
   text-align: center;
-  box-shadow: 0 0 20px rgb(133 2 255 / 50%);
+  box-shadow: 0 0 20px rgba(133, 2, 255, 0.5);
 }
+
 
 .retirar-titulo {
   margin-bottom: 20px;
@@ -1173,10 +1159,17 @@ main.main-retirar{
   color: #FFD700;
 }
 
+
 .retirar-saldo {
   margin-bottom: 20px;
   font-size: 18px;
 }
+
+.saldo-valor {
+  font-weight: bold;
+  color: #50C878;
+}
+
 
 .retirar-form {
   display: flex;
@@ -1197,12 +1190,13 @@ main.main-retirar{
   font-size: 16px;
   outline: none;
   background: #1E1E2E;
-  color: #FFF;
+  color: #FFFFFF;
 }
 
 .retirar-input:focus {
   border-color: #FFD700;
 }
+
 
 .retirar-boton {
   padding: 12px;
