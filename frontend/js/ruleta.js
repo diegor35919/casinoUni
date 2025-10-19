@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const montoPrevio = apuestas[apuestaKey] || 0;
         
         // Volvemos a leer el saldo por si hubo un depósito mientras el modal estaba abierto
-        let saldoActualizado = getCasinoData().saldo;
+        const saldoActualizado = getCasinoData().saldo;
 
         if (isNaN(monto) || monto <= 0) {
             alert('Por favor, ingresa un monto válido y positivo.');
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // --- LÓGICA DE GIRO Y RESULTADOS ---
     function girar() {
         // Obtenemos los datos MÁS RECIENTES
-        let data = getCasinoData();
+        const data = getCasinoData(); 
         saldo = data.saldo; // Sincroniza el saldo por si hubo retiros
 
         const montoTotalApostado = Object.values(apuestas).reduce((sum, monto) => sum + monto, 0);
@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', function() {
         historialApuestas.push(registroApuesta);
 
         // --- MODIFICADO: GUARDAR TODO AL FINAL ---
-        let data = getCasinoData(); // Obtiene los datos (para no perder transacciones)
+        const data = getCasinoData(); // Obtiene los datos (para no perder transacciones)
         data.saldo = saldo;
         data.historialNumeros = historialNumeros;
         data.historialApuestas = historialApuestas;

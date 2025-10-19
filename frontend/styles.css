@@ -166,9 +166,11 @@ main {
   padding: 10px 20px;
   border-radius: 5px;
 }
+
 .jugar:hover{
-  opacity: 80%;
+  opacity: 0.8;
 }
+
 body{
     display: flex;
     flex-direction: column;
@@ -271,7 +273,6 @@ footer{
 .boton-enlace {
   display: inline-block;
   padding: 10px 15px; /* Ajusta el relleno a tu gusto */
-  background-color: var(--azul-superficie); /* Usa los colores de tu sitio */
   color: var(--texto-claro);
   text-decoration: none; /* Quita el subrayado del enlace */
   border-radius: 5px; /* Bordes redondeados */
@@ -282,7 +283,7 @@ footer{
 }
 
 .boton-enlace:hover {
-  opacity: 80%; /* O cambia el color de fondo */
+  opacity: 0.8; /* O cambia el color de fondo */
 }
 
 .navbar-saldo {
@@ -440,9 +441,8 @@ footer{
 }
 
 .perfil-transacciones .neutral {
-    color: #cccccc; /* Gris claro */
+    color: #ccc; /* Gris claro */
 }
-
 
 
 /* ----------------DESARROLLOADORES---------------- */
@@ -627,9 +627,11 @@ main.main-ruleta {
   gap: 50px;
   align-items: center;
 }
+
 .h3-ruleta{
   text-align: center;
 }
+
 .container-ruleta {
   padding: 30px;
   width: 100%;
@@ -654,11 +656,12 @@ main.main-ruleta {
   border-radius: 50%;
   height: 500px;
   width: 500px;
-  background-image: url(imagenes/ruletaa.png);
+  background-image: url("imagenes/ruletaa.png");
   background-repeat: no-repeat;
   background-size: cover;
   transition: transform 3s ease-out;
 }
+
 /* Agrega esto en tu archivo styles.css */
 .desactivado {
     pointer-events: none; /* Ignora todos los clics y eventos del mouse */
@@ -670,8 +673,9 @@ main.main-ruleta {
     border: 10px solid #6b4a2f; /* Borde de madera */
     border-radius: 20px;
     padding: 25px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 20px rgb(0 0 0 / 70%);
 }
+
 .mesa.ruleta table {
     border-collapse: collapse; /* Une los bordes de las celdas */
     color: white;
@@ -695,7 +699,7 @@ td:not(.vacio):hover {
     transform: scale(1.08);
     z-index: 10;
     position: relative;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    box-shadow: 0 0 15px rgb(255 215 0 / 60%);
 }
 
 /* Colores de las celdas de números */
@@ -739,7 +743,7 @@ td.seleccionado {
     background-color: #ffd700; /* Color oro */
     color: black;
     transform: scale(1.1);
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+    box-shadow: 0 0 20px rgb(255 215 0 / 70%);
     border: 3px solid white;
 }
 
@@ -775,7 +779,7 @@ td.seleccionado {
 }
 
 .info {
-    color: #ffffff; /* Blanco para mensajes normales */
+    color: #fff; /* Blanco para mensajes normales */
 }
 
 
@@ -801,7 +805,7 @@ td.seleccionado {
     background-color: #ffd700; /* Color oro al pasar el cursor */
     color: #1c1c1c; /* Texto oscuro para contraste */
     transform: translateY(-3px); /* Efecto de "levantarse" un poco */
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Sombra para dar profundidad */
+    box-shadow: 0 5px 15px rgb(0 0 0 / 40%); /* Sombra para dar profundidad */
 }
 
 
@@ -844,7 +848,7 @@ td.seleccionado {
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    box-shadow: 0 0 10px rgb(0 0 0 / 50%);
     z-index: 5;
     pointer-events: none; /* Para que no interfiera con el clic en la celda */
 }
@@ -856,7 +860,7 @@ td.seleccionado {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.75);
+    background-color: rgb(0 0 0 / 75%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -874,7 +878,7 @@ td.seleccionado {
     width: 90%;
     max-width: 400px;
     text-align: center;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    box-shadow: 0 5px 25px rgb(0 0 0 / 50%);
 }
 
 .modal-contenido h3 {
@@ -904,13 +908,13 @@ td.seleccionado {
 }
 
 /* Para quitar las flechas del input number en algunos navegadores */
-input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button { 
+input[type="number"]::-webkit-inner-spin-button, 
+input[type="number"]::-webkit-outer-spin-button { 
   -webkit-appearance: none; 
   margin: 0; 
 }
 
-input[type=number] {
+input[type="number"] {
   -moz-appearance: textfield;
 }
 
@@ -937,9 +941,20 @@ input[type=number] {
     transform: scale(1.05);
 }
 
-.confirmar { background-color: #28a745; color: white; }
-.cancelar { background-color: #6c757d; color: white; }
-.eliminar { background-color: #dc3545; color: white; }
+.confirmar { 
+  background-color: #28a745; 
+  color: white; 
+}
+
+.cancelar { 
+  background-color: #6c757d; 
+  color: white; 
+}
+
+.eliminar { 
+  background-color: #dc3545; 
+  color: white; 
+}
 
 /* Clase para ocultar elementos */
 .oculto {
@@ -951,14 +966,14 @@ input[type=number] {
     color: white;
     text-align: center;
     margin-top: 20px;
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgb(0 0 0 / 30%);
     padding: 10px;
     border-radius: 10px;
     max-width: 100%;
 }
 
 .historial-container h4 {
-    margin: 0 0 10px 0;
+    margin: 0 0 10px;
     font-weight: normal;
     color: #ccc;
 }
@@ -980,7 +995,7 @@ input[type=number] {
     font-weight: bold;
     font-size: 1em;
     color: white;
-    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+    box-shadow: inset 0 0 5px rgb(0 0 0 / 50%);
 }
 
 /* Colores para las bolitas del historial */
@@ -1204,5 +1219,4 @@ main.main-retirar{
 .retirar-boton:hover {
   background-color: #E6C200;
 }
-
 
