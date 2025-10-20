@@ -86,6 +86,5 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     }
-
     cargarDatosDelPerfil();
 });

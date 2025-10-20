@@ -109,7 +109,6 @@ document.addEventListener('DOMContentLoaded', function() {
         actualizarVistaTablero();
         actualizarSaldoDisplay();
         cerrarModal();
-        
     
         const data = getCasinoData();
         data.saldo = saldo;

@@ -39,7 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    
     function showModal(mensaje) {
         modalMensaje.textContent = mensaje;
         confirmModal.classList.remove('oculto');
