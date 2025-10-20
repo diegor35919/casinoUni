@@ -1,20 +1,12 @@
-/*
-  VERSIÓN MODIFICADA Y CORREGIDA POR GEMINI
-  - Unifica localStorage para usar 'casinoData'
-  - Se comunica con 'transacciones.js'
-  - Guarda el estado del juego en localStorage
-*/
+
 document.addEventListener('DOMContentLoaded', function() {
     console.log("¡Ya cargó la página de Ruleta!");
-
-    // --- DEFINICIONES Y CONSTANTES ---
     const mapaRuleta = [0, 26, 3, 35, 12, 28, 7, 29, 18, 22, 9, 31, 14, 20, 1, 33, 16, 24, 5, 10, 23, 8, 30, 11, 36, 13, 27, 6, 34, 17, 25, 2, 21, 4, 19, 15, 32];
     const numerosRojos = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
-    
-    // --- FUNCIONES UNIFICADAS DE LOCALSTORAGE (IGUALES A transacciones.js) ---
+
     function getCasinoData() {
         const data = localStorage.getItem('casinoData');
-        // El objeto base ahora incluye lo que la ruleta necesita
+        
         return data ? JSON.parse(data) : { 
             saldo: 1000, 
             transacciones: [], 
@@ -28,23 +20,22 @@ document.addEventListener('DOMContentLoaded', function() {
         localStorage.setItem('casinoData', JSON.stringify(data));
     }
 
-    // --- ESTADO DEL JUEGO (cargado desde el objeto 'casinoData') ---
     let saldo = 1000;
     let apuestas = {};
     let historialNumeros = [];
     let historialApuestas = [];
     let girando = false;
 
-    // --- ELEMENTOS DEL DOM ---
+    
     const ruleta = document.querySelector('.ruleta');
     const tirarRuletaBtn = document.querySelector('#button-ruleta');
     const perfilLink = document.querySelector('#link-perfil');
     const celdasApostables = document.querySelectorAll('.apostable');
     const mensajeResultado = document.querySelector('#resultado-mensaje');
-    const saldoDisplay = document.querySelector('#saldo-usuario'); // Asegúrate que este ID exista en ruleta.html
+    const saldoDisplay = document.querySelector('#saldo-usuario'); 
     const historialDisplay = document.querySelector('#historial-numeros-display');
 
-    // Modal
+   
     const modal = document.querySelector('#modal-apuesta');
     const modalTitulo = document.querySelector('#modal-titulo');
     const modalSaldo = document.querySelector('#modal-saldo');
@@ -55,19 +46,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     let celdaActiva = null;
 
-    // --- INICIALIZACIÓN ---
+   
     function inicializarJuego() {
-        const data = getCasinoData(); // <-- MODIFICADO: Lee el objeto unificado
+        const data = getCasinoData(); 
         
         saldo = data.saldo;
-        historialNumeros = data.historialNumeros || []; // || [] para evitar errores si no existe
+        historialNumeros = data.historialNumeros || []; 
         historialApuestas = data.historialApuestas || [];
 
         actualizarSaldoDisplay();
         actualizarHistorialDisplay();
     }
 
-    // --- MANEJO DEL MODAL ---
+
     function abrirModal(celda) {
         if (girando) return;
         celdaActiva = celda;
@@ -84,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function() {
             btnEliminar.classList.add('oculto');
         }
         
-        // Lee el saldo más reciente por si hubo un depósito
+
         modalSaldo.textContent = `$${getCasinoData().saldo}`; 
         modal.classList.remove('oculto');
         montoInput.focus();
@@ -95,13 +86,11 @@ document.addEventListener('DOMContentLoaded', function() {
         celdaActiva = null;
     }
 
-    // --- GESTIÓN DE APUESTAS ---
     function manejarApuesta() {
         const monto = parseInt(montoInput.value, 10);
         const apuestaKey = `${celdaActiva.dataset.apuesta}-${celdaActiva.dataset.valor}`;
         const montoPrevio = apuestas[apuestaKey] || 0;
         
-        // Volvemos a leer el saldo por si hubo un depósito mientras el modal estaba abierto
         const saldoActualizado = getCasinoData().saldo;
 
         if (isNaN(monto) || monto <= 0) {
@@ -113,15 +102,15 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        saldo = saldoActualizado + montoPrevio; // Devuelve el monto previo
-        saldo -= monto; // Resta la nueva apuesta
+        saldo = saldoActualizado + montoPrevio;
+        saldo -= monto; 
         apuestas[apuestaKey] = monto;
         
         actualizarVistaTablero();
         actualizarSaldoDisplay();
         cerrarModal();
         
-        // Guardamos los cambios en el saldo
+    
         const data = getCasinoData();
         data.saldo = saldo;
         saveCasinoData(data);
@@ -130,20 +119,18 @@ document.addEventListener('DOMContentLoaded', function() {
     function eliminarApuesta() {
         const apuestaKey = `${celdaActiva.dataset.apuesta}-${celdaActiva.dataset.valor}`;
         if (apuestas[apuestaKey]) {
-            saldo += apuestas[apuestaKey]; // Devuelve el dinero al saldo
+            saldo += apuestas[apuestaKey]; 
             delete apuestas[apuestaKey];
         }
         actualizarVistaTablero();
         actualizarSaldoDisplay();
         cerrarModal();
 
-        // Guardamos los cambios en el saldo
         const data = getCasinoData();
         data.saldo = saldo;
         saveCasinoData(data);
     }
 
-    // --- ACTUALIZACIONES VISUALES ---
     function actualizarSaldoDisplay() {
         saldoDisplay.textContent = `$${saldo.toLocaleString('es-CL')}`;
     }
@@ -179,11 +166,9 @@ document.addEventListener('DOMContentLoaded', function() {
         tirarRuletaBtn.disabled = Object.keys(apuestas).length === 0;
     }
 
-    // --- LÓGICA DE GIRO Y RESULTADOS ---
     function girar() {
-        // Obtenemos los datos MÁS RECIENTES
         const data = getCasinoData(); 
-        saldo = data.saldo; // Sincroniza el saldo por si hubo retiros
+        saldo = data.saldo; 
 
         const montoTotalApostado = Object.values(apuestas).reduce((sum, monto) => sum + monto, 0);
 
@@ -192,12 +177,11 @@ document.addEventListener('DOMContentLoaded', function() {
             mensajeResultado.className = 'perdiste';
             apuestas = {};
             actualizarVistaTablero();
-            // No se guarda nada, las apuestas se anulan
             return;
         }
 
         girando = true;
-        // --- MODIFICADO: GUARDAR ESTADO DE JUEGO ---
+        
         data.estadoJuego = 'girando';
         saveCasinoData(data);
 
@@ -222,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function() {
             calcularResultados(numeroGanador);
 
             girando = false;
-            apuestas = {}; // Limpia las apuestas para la siguiente ronda
+            apuestas = {}; 
             actualizarVistaTablero();
             celdasApostables.forEach(c => c.style.pointerEvents = 'auto');
             perfilLink.classList.remove('desactivado');
@@ -245,7 +229,7 @@ document.addEventListener('DOMContentLoaded', function() {
             let ganancia = 0;
             let apuestaGanada = false;
 
-            // ... (toda la lógica de switch/case de tu compañero está bien) ...
+            
             switch (tipo) {
                 case 'numero':
                     if (parseInt(valor) === numeroGanador) apuestaGanada = true;
@@ -294,13 +278,13 @@ document.addEventListener('DOMContentLoaded', function() {
         };
         historialApuestas.push(registroApuesta);
 
-        // --- MODIFICADO: GUARDAR TODO AL FINAL ---
-        const data = getCasinoData(); // Obtiene los datos (para no perder transacciones)
+       
+        const data = getCasinoData(); 
         data.saldo = saldo;
         data.historialNumeros = historialNumeros;
         data.historialApuestas = historialApuestas;
-        data.estadoJuego = 'listo'; // El juego terminó
-        saveCasinoData(data); // Guarda todo el objeto actualizado
+        data.estadoJuego = 'listo'; 
+        saveCasinoData(data); 
 
         actualizarSaldoDisplay();
         actualizarHistorialDisplay();
@@ -320,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // --- EVENT LISTENERS ---
+    
     celdasApostables.forEach(celda => {
         celda.addEventListener('click', () => abrirModal(celda));
     });
@@ -330,6 +314,6 @@ document.addEventListener('DOMContentLoaded', function() {
     btnCancelar.addEventListener('click', cerrarModal);
     tirarRuletaBtn.addEventListener('click', girar);
     
-    // --- INICIAR EL JUEGO ---
+    
     inicializarJuego();
 });

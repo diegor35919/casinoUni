@@ -1,13 +1,7 @@
-/*
-  VERSIÓN MODIFICADA Y CORREGIDA POR GEMINI
-  - Unifica localStorage para usar 'casinoData'
-  - Muestra historial de transacciones (depósitos/retiros)
-  - Muestra historial de apuestas (ruleta)
-*/
 document.addEventListener('DOMContentLoaded', function() {
     console.log("¡Página de perfil cargada!");
 
-    // --- FUNCIONES UNIFICADAS DE LOCALSTORAGE ---
+    
     function getCasinoData() {
         const data = localStorage.getItem('casinoData');
         return data ? JSON.parse(data) : { 
@@ -19,22 +13,16 @@ document.addEventListener('DOMContentLoaded', function() {
         };
     }
 
-    // --- ELEMENTOS DEL DOM ---
     const saldoDisplay = document.querySelector('#saldo-perfil');
-    // Asumimos que hay dos tablas ahora, una para transacciones y otra para apuestas
     const historialTransaccionesBody = document.querySelector('#historial-transacciones-body');
     const historialApuestasBody = document.querySelector('#historial-apuestas-body');
 
-    // --- FUNCIÓN PRINCIPAL PARA CARGAR Y MOSTRAR DATOS ---
     function cargarDatosDelPerfil() {
-        const data = getCasinoData(); // <-- MODIFICADO: Lee el objeto unificado
-
-        // 1. Cargar el Saldo
+        const data = getCasinoData();      
         saldoDisplay.textContent = `$${data.saldo.toLocaleString('es-CL')}`;
-
-        // 2. Cargar el Historial de Transacciones (Depósitos/Retiros)
+    
         if (historialTransaccionesBody) {
-            historialTransaccionesBody.innerHTML = ''; // Limpiar tabla
+            historialTransaccionesBody.innerHTML = '';
             if (data.transacciones.length === 0) {
                 historialTransaccionesBody.innerHTML = '<tr><td colspan="3">No hay depósitos o retiros.</td></tr>';
             } else {
@@ -56,10 +44,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
 
-        // 3. Cargar el Historial de Apuestas (Ruleta)
         if (historialApuestasBody) {
             const historial = data.historialApuestas || [];
-            historialApuestasBody.innerHTML = ''; // Limpiar tabla
+            historialApuestasBody.innerHTML = ''; 
 
             if (historial.length === 0) {
                 historialApuestasBody.innerHTML = '<tr><td colspan="4">No hay apuestas recientes.</td></tr>';
@@ -100,6 +87,5 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // --- INICIAR LA CARGA DE DATOS ---
     cargarDatosDelPerfil();
 });

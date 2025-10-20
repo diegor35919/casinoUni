@@ -1,20 +1,17 @@
-/*
-  VERSIÓN MODIFICADA POR GEMINI
-  - Incluye bloqueo de retiro si 'estadoJuego' es 'girando'
-*/
+
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- REFERENCIAS A ELEMENTOS ---
+ 
     const saldoDisplay = document.getElementById('saldo-display');
     const saldoNavbarDisplay = document.getElementById('navbar-saldo-valor');
     const formDeposito = document.getElementById('form-deposito');
     const formRetiro = document.getElementById('form-retiro');
 
-    // --- FUNCIONES DE LOCALSTORAGE (Unificadas) ---
+   
     function getCasinoData() {
         const data = localStorage.getItem('casinoData');
         return data ? JSON.parse(data) : { 
-            saldo: 1000, // Saldo inicial consistente
+            saldo: 1000, 
             transacciones: [], 
             historialNumeros: [], 
             historialApuestas: [],
@@ -26,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('casinoData', JSON.stringify(data));
     }
 
-    // --- FUNCIÓN DE UI (Unificada) ---
+    
     function actualizarSaldosUI() {
         const data = getCasinoData();
         const saldoFormateado = data.saldo.toLocaleString('es-CL');
@@ -38,7 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- LÓGICA DE DEPÓSITO ---
     if (formDeposito) {
         formDeposito.addEventListener('submit', (event) => {
             event.preventDefault();
@@ -73,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- LÓGICA DE RETIRO (CON BLOQUEO) ---
+
     if (formRetiro) {
         formRetiro.addEventListener('submit', (event) => {
             event.preventDefault();
@@ -82,12 +78,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const monto = parseInt(document.getElementById('ret-monto').value, 10);
             const data = getCasinoData();
 
-            // --- ¡¡NUEVA VALIDACIÓN DE ESTADO DE JUEGO!! ---
             if (data.estadoJuego === 'girando') {
                 alert('Error: No puedes retirar dinero mientras la ruleta está girando.');
                 return;
             }
-            // --- FIN DE LA VALIDACIÓN ---
 
             if (!nombre || !document.getElementById('ret-cuenta').value || !banco) {
                 alert('Error: Todos los campos son obligatorios.');
@@ -121,6 +115,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- CARGA INICIAL ---
     actualizarSaldosUI();
 });
