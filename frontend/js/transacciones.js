@@ -1,7 +1,3 @@
-/*
-  VERSIÓN MODIFICADA POR GEMINI
-  - Reemplaza el confirm() nativo por un modal HTML personalizado.
-*/
 document.addEventListener('DOMContentLoaded', () => {
 
     // --- 1. REFERENCIAS A ELEMENTOS ---
