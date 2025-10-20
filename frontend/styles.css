@@ -1249,3 +1249,74 @@ main.main-retirar{
   background-color: #E6C200;
 }
 
+
+/* --- Estilos para el Modal de Confirmación --- */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.modal-contenido {
+  background-color: #2c2c2c;
+  padding: 30px;
+  border-radius: 10px;
+  border: 2px solid var(--violeta-aura); /* Borde violeta */
+  color: white;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+}
+
+.modal-contenido h3 {
+  margin-top: 0;
+  font-size: 1.8em;
+  color: var(--dorado-mistico); /* Título dorado */
+}
+
+.modal-contenido p {
+  font-size: 1.1em;
+  margin: 20px 0;
+}
+
+.modal-botones {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.boton-modal {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  min-width: 100px;
+}
+
+.boton-modal:hover {
+  transform: scale(1.05);
+}
+
+.confirmar { background-color: var(--verde-esmeralda); color: white; }
+.cancelar { background-color: #6c757d; color: white; }
+
+/* Clase para ocultar/mostrar el modal */
+.oculto {
+  opacity: 0;
+  pointer-events: none;
+}
