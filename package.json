@@ -14,7 +14,8 @@
         "lint": "npm run lint:html && npm run lint:css && npm run lint:js"
     },
     "dependencies": {
-        "express": "^5.1.0"
+        "express": "^5.1.0",
+        "mongodb": "^6.20.0"
     },
     "devDependencies": {
         "eslint": "^9.35.0",
