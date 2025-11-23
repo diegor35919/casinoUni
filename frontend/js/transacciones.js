@@ -1,5 +1,14 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async() => {
 
+        const responsed = await fetch('/api/user/perfil');
+        const user = await responsed.json();
+        if(!responsed.ok){
+            window.location.href='login.html';
+            alert("Debes iniciar sesión");
+            return;
+        }
+        
+        alert(`Bienvenido nuevamente ${user.userName}`)
     
     const saldoDisplay = document.getElementById('saldo-display');
     const saldoNavbarDisplay = document.getElementById('navbar-saldo-valor');

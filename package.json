@@ -5,6 +5,7 @@
     "main": "backend/server.js",
     "scripts": {
         "start": "pm2 start commons/configs/pm2.config.js",
+        "dev": "nodemon backend/server.js",
         "restart": "pm2 restart commons/configs/pm2.config.js",
         "stop": "pm2 stop commons/configs/pm2.config.js",
         "logs": "pm2 logs",
@@ -14,8 +15,17 @@
         "lint": "npm run lint:html && npm run lint:css && npm run lint:js"
     },
     "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "cookie-parser": "^1.4.7",
+        "cors": "^2.8.5",
+        "dotenv": "^17.2.3",
         "express": "^5.1.0",
-        "mongodb": "^6.20.0"
+        "jsonwebtoken": "^9.0.2",
+        "mogoose": "^0.0.1-security",
+        "mongodb": "^6.20.0",
+        "mongoose": "^9.0.0",
+        "morgan": "^1.10.1",
+        "path": "^0.12.7"
     },
     "devDependencies": {
         "eslint": "^9.35.0",

@@ -1,90 +1,54 @@
-document.addEventListener('DOMContentLoaded', function() {
-    console.log("¡Página de perfil cargada!");
-
+document.addEventListener('DOMContentLoaded', async () => {
     
-    function getCasinoData() {
-        const data = localStorage.getItem('casinoData');
-        return data ? JSON.parse(data) : { 
-            saldo: 1000, 
-            transacciones: [], 
-            historialNumeros: [], 
-            historialApuestas: [],
-            estadoJuego: 'listo'
-        };
-    }
+    // 1. OBTENER DATOS DEL PERFIL
+    try {
+        const response = await fetch('/api/user/perfil');
 
-    const saldoDisplay = document.querySelector('#saldo-perfil');
-    const historialTransaccionesBody = document.querySelector('#historial-transacciones-body');
-    const historialApuestasBody = document.querySelector('#historial-apuestas-body');
-
-    function cargarDatosDelPerfil() {
-        const data = getCasinoData();      
-        saldoDisplay.textContent = `$${data.saldo.toLocaleString('es-CL')}`;
-    
-        if (historialTransaccionesBody) {
-            historialTransaccionesBody.innerHTML = '';
-            if (data.transacciones.length === 0) {
-                historialTransaccionesBody.innerHTML = '<tr><td colspan="3">No hay depósitos o retiros.</td></tr>';
-            } else {
-                data.transacciones.slice().reverse().forEach(tx => {
-                    const fecha = new Date(tx.fecha).toLocaleDateString('es-CL');
-                    const tipo = tx.tipo === 'deposito' ? 'Depósito' : 'Retiro';
-                    const montoClase = tx.tipo === 'deposito' ? 'ganancia' : 'perdida';
-                    const montoTexto = `${tx.tipo === 'deposito' ? '+' : '-'} $${tx.monto.toLocaleString('es-CL')}`;
-                    
-                    const fila = `
-                        <tr>
-                            <td>${fecha}</td>
-                            <td>${tipo}</td>
-                            <td class="${montoClase}">${montoTexto}</td>
-                        </tr>
-                    `;
-                    historialTransaccionesBody.innerHTML += fila;
-                });
-            }
+        // Si no está autorizado (no hay token o expiró), mandarlo al login
+        if (!response.ok) {
+            alert("Por favor inicia sesión")
+            window.location.href = 'login.html';
+            return;
         }
 
-        if (historialApuestasBody) {
-            const historial = data.historialApuestas || [];
-            historialApuestasBody.innerHTML = ''; 
+        const user = await response.json();
 
-            if (historial.length === 0) {
-                historialApuestasBody.innerHTML = '<tr><td colspan="4">No hay apuestas recientes.</td></tr>';
-                return;
-            }
+        // 2. MOSTRAR DATOS EN EL HTML
+        // Usamos los IDs que acabamos de poner en el HTML
+        
+        // Muestra el userName (o user.name si prefieres el nombre real)
+        const usuarioElement = document.getElementById('display-usuario');
+        if(usuarioElement) usuarioElement.textContent = user.userName;
 
-            historial.slice().reverse().forEach(registro => {
-                const fecha = new Date(registro.fecha).toLocaleDateString('es-CL');
-                const gananciaNeta = registro.gananciaNeta;
-                let tipo = '';
-                let montoClase = '';
-                let montoTexto = '';
+        const emailElement = document.getElementById('display-email');
+        if(emailElement) emailElement.textContent = user.email;
 
-                if (gananciaNeta > 0) {
-                    tipo = 'Ganancia Ruleta';
-                    montoClase = 'ganancia';
-                    montoTexto = `+ $${gananciaNeta.toLocaleString('es-CL')}`;
-                } else if (gananciaNeta < 0) {
-                    tipo = 'Apuesta Ruleta';
-                    montoClase = 'perdida';
-                    montoTexto = `- $${Math.abs(gananciaNeta).toLocaleString('es-CL')}`;
-                } else {
-                    tipo = 'Apuesta Recuperada';
-                    montoClase = 'neutral';
-                    montoTexto = '$0';
-                }
-                const resultado = `Salió el ${registro.numeroGanador}`;
-                const fila = `
-                    <tr>
-                        <td>${fecha}</td>
-                        <td>${tipo}</td>
-                        <td class="${montoClase}">${montoTexto}</td>
-                        <td>${resultado}</td>
-                    </tr>
-                `;
-                historialApuestasBody.innerHTML += fila;
-            });
-        }
+        const saldoElement = document.getElementById('saldo-perfil');
+        if(saldoElement) saldoElement.textContent = `$ ${user.balance}`;
+
+    } catch (error) {
+        console.error("Error al cargar el perfil:", error);
+        // Si hay error de conexión, mejor sacarlo al login por seguridad
+        window.location.href = 'login.html';
     }
-    cargarDatosDelPerfil();
+
+    // 3. LOGICA DE CERRAR SESIÓN
+    const btnLogout = document.getElementById('btn-logout');
+    
+    if (btnLogout) {
+        btnLogout.addEventListener('click', async (e) => {
+            e.preventDefault(); // Evita que el enlace recargue la página
+
+            try {
+                // Avisamos al backend que borre la cookie
+                await fetch('/api/user/logout', { method: 'POST' });
+                
+                // Redirigimos al usuario
+                alert("Has cerrado sesión correctamente.");
+                window.location.href = 'login.html';
+            } catch (error) {
+                console.error("Error al cerrar sesión:", error);
+            }
+        });
+    }
 });

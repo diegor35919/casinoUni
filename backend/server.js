@@ -1,28 +1,54 @@
-const apiRoutes = require('./routes');
-const config = require('../commons/configs/site.config.js');
+const dotenv = require('dotenv');
+dotenv.config(); // 1. Configuración (Siempre primero)
+
 const express = require('express');
+const cookieParser = require('cookie-parser');
 const path = require('path');
+const { connectDB } = require('./utils/db.utils.js');
 
-const app = express();
-app.use(express.json());
+// Importamos las rutas (pero NO las usamos todavía)
+const apiRoutes = require('./routes/index.js');
 
-// == API ===============================
-app.use('/api', apiRoutes);
+const app = express(); // 2. Creamos la App
+app.use(express.json()); 
+app.use(cookieParser());
 
-// == Archivos ==========================
-app.use(express.static(path.join(__dirname, '../frontend')));
-
-// == Fallback ==========================
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/index.html'));
+app.use((req, res, next) => {
+    // Solo espiamos si intentan registrarse
+    if (req.path.includes('register')) {
+        console.log("------------------------------------------------");
+        console.log("🕵️ CÁMARA DETECTÓ PETICIÓN DE REGISTRO");
+        console.log("1. Content-Type recibido:", req.headers['content-type']);
+        console.log("2. Body antes de procesar:", req.body); // Seguramente undefined aquí
+        console.log("------------------------------------------------");
+    }
+    next();
 });
 
-app.use((req, res) => {
-    res.status(404).json({ error: 'Route not found' });
-});
+const PORT = process.env.PORT || 3000;
 
-// == Servidor ==========================
-app.listen(3042, () => {
-    console.log(`Servidor Express escuchando en puerto 3042`);
-    console.log(`Dominio configurado: ${config.DOMAIN}`);
-});
+const startServer = async () => {
+    try {
+        console.log("--> CONECTANDO BASE DE DATOS...");
+        await connectDB();
+
+        // 3. AHORA SÍ cargamos las rutas (Ya pasó por el traductor)
+        app.use('/api', apiRoutes);
+        
+        // 4. Cargamos el Frontend
+        app.use(express.static(path.join(__dirname, '../frontend')));
+
+        app.get(/.*/, (req, res) => {
+            res.sendFile(path.join(__dirname, '../frontend/index.html'));
+        });
+
+        app.listen(PORT, () => {
+            console.log(`Servidor escuchando en puerto ${PORT}`);
+        });
+
+    } catch (error) {
+        console.log('Error fatal:', error.message);
+    }
+}
+
+startServer();

@@ -27,26 +27,22 @@
 <main>
       <div class="form-registro">
         <h2>Registrar</h2>
-        <form method="post">
+        <form id ="form-registro" method="post">
             <div>
                 <label for="nombres">Nombres</label>
                 <input class="controles" type="text" name="nombres" id="nombres" placeholder="Ingrese su nombre completo" required>
             </div>
             <div>
-                <label for="email">Correo</label>
-                <input class="controles" type="email" name="email" id="email" placeholder="Ingrese su correo" required>
+                <label for="emailRegister">Correo</label>
+                <input class="controles" type="email" name="emailRegister" id="emailRegister" placeholder="Ingrese su correo" required>
             </div>
             <div>
                 <label for="usuario">Usuario</label>
                 <input class="controles" type="text" name="usuario" id="usuario" placeholder="Ingrese su nombre de usuario">
             </div>
             <div>
-                <label for="password">Contraseña</label>
-                <input class="controles" type="password" name="password" id="password" placeholder="Ingrese su contraseña">
-            </div>
-            <div>
-                <label for="confirme-password">Repetir Contraseña</label>
-                <input class="controles" type="password" name="confirme-password" id="confirme-password" placeholder="confirme su contraseña">
+                <label for="passwordRegister">Contraseña</label>
+                <input class="controles" type="password" name="passwordRegister" id="passwordRegister" placeholder="Ingrese su contraseña">
             </div>
             <div>
                 <label for="cumpleanios">Fecha de nacimiento</label>
@@ -66,6 +62,6 @@
             <li>Telefono: +5697845890</li>
         </ul>
     </footer>
-    <script src="js/commons.js"></script>
+    <script src="js/register.js"></script>
 </body>
 </html>
